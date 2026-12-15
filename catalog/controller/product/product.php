@@ -441,12 +441,18 @@ class ControllerProductProduct extends Controller {
 			$data['tags'] = array();
 
 			if ($product_info['tag']) {
-				$tags = explode(',', $product_info['tag']);
+				$tags = array($product_info['tag']);
 
 				foreach ($tags as $tag) {
+					$tag = trim($tag);
+
+					if ($tag === '') {
+						continue;
+					}
+
 					$data['tags'][] = array(
-						'tag'  => trim($tag),
-						'href' => $this->url->link('product/search', 'tag=' . trim($tag))
+						'tag'  => $tag,
+						'href' => $this->url->link('product/search', 'tag=' . urlencode($tag))
 					);
 				}
 			}
