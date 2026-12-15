@@ -21,7 +21,17 @@ class ControllerStartupSession extends Controller {
 			} else {
 				$session_id = '';
 			}
-			
+
+			// Защита от ботов: без session-cookie на поиске, а также для известных ботов сессию в БД не создаём
+			if ($session_id == '') {
+				$route = isset($this->request->get['route']) ? (string)$this->request->get['route'] : '';
+				$user_agent = isset($this->request->server['HTTP_USER_AGENT']) ? (string)$this->request->server['HTTP_USER_AGENT'] : '';
+
+				if ($route == 'product/search' || $user_agent == '' || preg_match('/bot|crawl|spider|slurp|semrush|ahrefs|curl|python|scrapy|wget|Chrome\/(114|131)\b/i', $user_agent)) {
+					return;
+				}
+			}
+
 			$this->session->start($session_id);
 			
 			//setcookie($this->config->get('session_name'), $this->session->getId(), ini_get('session.cookie_lifetime'), ini_get('session.cookie_path'), ini_get('session.cookie_domain'));

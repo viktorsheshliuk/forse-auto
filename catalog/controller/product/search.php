@@ -79,6 +79,12 @@ class ControllerProductSearch extends Controller {
 			$limit = $this->config->get('theme_' . $this->config->get('config_theme') . '_product_limit');
 		}
 
+		// Защита от ботов: допустимы только значения из select на сайте (limit=500 и т.п. -> дефолт)
+		$default_limit = (int)$this->config->get('theme_' . $this->config->get('config_theme') . '_product_limit');
+		if (!in_array((int)$limit, array($default_limit, 25, 50, 75, 100), true)) {
+			$limit = $default_limit;
+		}
+
 		if (isset($this->request->get['search'])) {
 			$this->document->setTitle($this->language->get('heading_title') .  ' - ' . $this->request->get['search']);
 		} elseif (isset($this->request->get['tag'])) {
