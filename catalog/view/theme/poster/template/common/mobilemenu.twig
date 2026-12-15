@@ -1,0 +1,66 @@
+
+{% if categories %}
+<ul>
+{% for category in categories %}
+{% if category.children %}
+<li>
+    <a href="{{ category.href }}"><span>{{ category.name }}</span></a>
+
+            <ul>
+                {% for child_2 in category.children %}
+                {% if child_2.children %}
+                <li>
+                    <a href="{{ child_2.href }}">
+                        <span>{{ child_2.name }}</span>
+                    </a>
+
+                        <ul>
+                            {% for child_3 in child_2.children %}
+                            <li>
+                                <a href="{{ child_3.href }}"><span>{{ child_3.name }}</span></a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+
+                </li>
+                {% else %} 
+                <li>
+                  <a href="{{ child_2.href }}">
+                      <span>{{ child_2.name }}</span>
+                  </a>
+                </li>
+                {% endif %}
+                {% endfor %}
+            </ul>
+  
+    </li>
+    {% else %}
+    <li>
+        <a href="{{ category.href }}">
+            <span>{{ category.name }}</span>
+        </a>
+    </li>
+    {% endif %}
+    {% endfor %}
+<li class="mm-navbar"><span class="mm-navbar__title" style="padding-top:7px">{{ text_information }}</span></li>
+
+{% if poster_status_verhmenu1 == 1 %}<li><a href="{{ text_verhmenussil1 }}"><span>{{ text_verhmenu1 }}</span></a> </li>{% endif %}
+{% if poster_status_verhmenu2 == 1 %}<li><a href="{{ text_verhmenussil2 }}"><span>{{ text_verhmenu2 }}</span></a> </li>{% endif %}
+{% if poster_status_verhmenu3 == 1 %}<li><a href="{{ text_verhmenussil3 }}"><span>{{ text_verhmenu3 }}</span></a> </li>{% endif %}
+{% if poster_status_verhmenu4 == 1 %}<li><a href="{{ text_verhmenussil4 }}"><span>{{ text_verhmenu4 }}</span></a> </li>{% endif %}
+{% if poster_status_verhmenu5 == 1 %}<li><a href="{{ text_verhmenussil5 }}"><span>{{ text_verhmenu5 }}</span></a> </li>{% endif %}
+{% if poster_status_verhmenu6 == 1 %}<li><a href="{{ text_verhmenussil6 }}"><span>{{ text_verhmenu6 }}</span></a> </li>{% endif %}
+
+<li class="mm-navbar"><span class="mm-navbar__title" style="padding-top:7px">{{ text_account }}</span></li>
+
+<li><a href="{{ account }}">{{ text_account }}</a></li>
+<li><a href="{{ order }}">{{ text_order }}</a></li>
+<li><a href="{{ wishlist }}">{{ text_wishlist3 }}</a></li>
+<li><a href="{{ compare }}">{{ text_compare3 }}</a></li>
+
+</ul>
+{% endif %} 
+
+
+
+

@@ -1,0 +1,21 @@
+{% if poster_status == 1 %}
+{{ header }}
+
+<div id="common-home" class="container">
+  <div class="row">{{ column_left }}
+    {% if column_left and column_right %}
+    {% set class = 'col-sm-6' %}
+    {% elseif column_left or column_right %}
+    {% set class = 'col-sm-12 col-md-9 col-lg-80' %}
+    {% else %}
+    {% set class = 'col-sm-12' %}
+    {% endif %}
+    <div id="content" class="{{ class }}">{{ content_top }}</div>
+    {{ column_right }}</div>
+	{{ content_bottom }}
+</div>
+
+{{ footer }}
+{% else %}
+<div class="texthomepage" style="color:#2577fd;font-size:22px;text-align: -webkit-center;font-family:Roboto;font-weight:bold;margin-top:50px">Активируйте и настройке в админке модуль «Poster - универсальная адаптивная тема»</div>
+{% endif %}

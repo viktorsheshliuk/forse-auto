@@ -1,0 +1,25 @@
+{% if currencies|length > 1 %}
+<div class="user-panel__item">
+<form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-currency">
+<div class="valuta"><span class="user-panel__link">
+{% for currency in currencies %}
+{% if currency.symbol_left and currency.code == code %} {{ currency.code }} {% elseif currency.symbol_right and currency.code == code %} {{ currency.code }} {% endif %}
+{% endfor %} 
+<i class="fa fa-angle-down" aria-hidden="true"></i></span></div>
+<div class="user-panel__drop user-panel__drop--rtl" style="left:0">
+<div class="overlay">
+{% for currency in currencies %}
+{% if currency.symbol_left %}
+<div class="overlay__item"><button class="currency-select bcurr" type="button" name="{{ currency.code }}">{{ currency.title }}, {{ currency.code }}</button></div>
+{% else %} 
+<div class="overlay__item"><button class="currency-select bcurr" type="button" name="{{ currency.code }}">{{ currency.title }}, {{ currency.code }}</button></div>
+{% endif %}
+{% endfor %}
+</div>
+</div>
+<input type="hidden" name="code" value="" />
+<input type="hidden" name="redirect" value="{{ redirect }}" />
+</form>
+</div>
+
+{% endif %} 

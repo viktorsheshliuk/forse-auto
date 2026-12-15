@@ -1,0 +1,59 @@
+{{ header }}
+<div class="brcontainer">
+<div class="container">
+<ul class="breadcrumb">
+{% for key, breadcrumb in breadcrumbs %}
+{% if key + 1 < breadcrumbs|length %}
+<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+{% else %}
+<li>{{ breadcrumb.text }}</li>
+{% endif %}
+{% endfor %}
+</ul>
+</div> 
+</div>
+<div class="container">
+  <div class="row">{{ column_left }}
+    {% if column_left and column_right %}
+    {% set class = 'col-sm-6' %}
+    {% elseif column_left or column_right %}
+    {% set class = 'col-lg-80 col-md-9 col-sm-12 col-xs-12' %}
+    {% else %}
+    {% set class = 'col-sm-12' %}
+    {% endif %}
+    <div id="content" class="{{ class }} showcase-list">{{ content_top }}
+      <h1>{{ heading_title }}</h1>
+      {% if articles %}
+
+
+<div class="row">
+ {% for article in articles %}
+  <div class="product-layout col-md-3 col-sm-6 col-xs-12">
+    <div class="product-thumb transition">
+      <div class="image"><a href="{{ article.href }}"><img src="{{ article.thumb }}" alt="{{ article.name }}" title="{{ article.name }}" class="img-responsive" /></a></div>
+      <div class="caption">
+        <h4><a href="{{ article.href }}">{{ article.name }}</a></h4>
+		<div class="blogdesc">
+        <p>{{ article.description }}</p>
+		</div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+	  
+	  
+<div class="row">
+<div class="col-sm-12 text-left"><div class="pag">{{ pagination }}</div></div>
+</div>
+      {% else %}
+      <p>{{ text_empty }}</p>
+      <div class="buttons">
+        <div class="pull-right"><a href="{{ continue }}" class="btn btn-primary">{{ button_continue }}</a></div>
+      </div>
+      {% endif %}
+     </div>
+    {{ column_right }}</div>
+	 {{ content_bottom }}
+</div>
+{{ footer }}

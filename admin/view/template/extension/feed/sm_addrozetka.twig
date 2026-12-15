@@ -1,0 +1,1044 @@
+{{ header }}{{ column_left }}
+
+<div id="content">
+    <div class="page-header">
+        <div class="container-fluid">
+            <div class="pull-right">
+                <!--<button type="button" id="button-import" data-toggle="tooltip" title="{{ button_import }}" class="btn btn-success"><i class="fa fa fa-upload"></i></button> -->
+                <button type="button" onclick="ExportSettings();" data-toggle="tooltip" title="{{  button_export  }}" class="btn btn-primary export"><i class="fa fa-download"></i></button>
+                <button type="button"  data-toggle="tooltip" title="{{ button_import_form }}" class="btn btn-primary import button-restore-open"><i class="fa fa-upload"></i></button>
+
+                <button type="submit" form="form-sm_addrozetka" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+                <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a></div>
+            <h1>{{ heading_title }}</h1>
+            <ul class="breadcrumb">
+                {% for breadcrumb in breadcrumbs %}
+                    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="container-fluid">
+        {% if  error_warning %})
+            <div class="alert alert-danger"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+                <button type="button" class="close" data-dismiss="alert">&times;</button>
+            </div>
+        {% endif %}
+        <div class="restore-form" style="display: none;">
+            <form action="{{ restore }}" method="post" enctype="multipart/form-data" id="form-restore" class="form-horizontal">
+                <div class="form-group">
+                    <div class="col-sm-7"></div>
+                    <label class="col-sm-2 control-label" for="input-import">{{ entry_import }}</label>
+                    <div class="col-sm-2">
+                        <input type="file" name="import" id="input-import" />
+                    </div>
+                    <div class="col-sm-1">
+                        <button type="submit" form="form-restore" data-toggle="tooltip" title="{{ button_import }}" class="btn btn-primary import"><i class="fa fa-upload"></i> IMPORT</button>
+
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_edit }}</h3>
+            </div>
+            <style>
+                #myProgress {
+                    width: 100%;
+                    background-color: #ddd;
+                }
+
+                #myBar {
+                    width: 1%;
+                    height: 30px;
+                    background-color: #4CAF50;
+                }
+                .conn-row{
+                    border-top: 1px solid #c3baba;
+                    margin-top: 10px;
+                    padding-top: 15px;
+                }
+                #wrap_sm_connection label {
+                    text-align: left;
+                }
+            </style>
+            <div id="myProgress">
+                <div id="myBar"></div>
+            </div>
+            <br>
+            <p class="success" style="display: none"> Файл успешно сформирован!</p>
+            <div class="col-sm-12 text-right">
+                <button type="button" onclick="genFeed(0,'');" data-toggle="tooltip" title="{{ button_add }}" class="btn btn-primary create" value="Создать файл"><i class="fa fa-plus-circle"> Создать файл</i></button>
+                <img class="load-gif" style="display: none" src="view/image/Preloader_2.gif" />
+            </div>
+            <div class="panel-body">
+
+
+
+                <div>
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a  href="#tab-start" data-toggle="tab" aria-expanded="true">{{ text_sm_general }}</a></li>
+                        <li><a  href="#tab-connection" data-toggle="tab" aria-expanded="true">{{ text_sm_connection }}</a></li>
+                        <li><a  href="#tab-replace" data-toggle="tab" aria-expanded="true">{{ text_sm_replace }}</a></li>
+                    </ul>
+                </div>
+
+
+
+                <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-sm_addrozetka" class="form-horizontal">
+
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tab-start">
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label" for="input-status">{{ entry_status }}</label>
+                                <div class="col-sm-10">
+                                    <select name="sm_addrozetka_status" id="input-status" class="form-control">
+                                        {% if sm_addrozetka_status %})
+                                            <option value="1" selected="selected">{{ text_enabled }}</option>
+                                            <option value="0">{{ text_disabled }}</option>
+                                        {% else %}
+                                            <option value="1">{{ text_enabled }}</option>
+                                            <option value="0" selected="selected">{{ text_disabled }}</option>
+                                        {% endif %}
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label" for="input-rozetka_adress">{{ text_adress_file }}
+                                    <a class="help" href="#" onclick="event.preventDefault()" data-toggle="popover" data-placement="b" title="" data-html="true" data-content="{{ help_adress_file }}" data-original-title="">
+                                        <i class="fa fa-question-circle" aria-hidden="true"></i></a>
+                                </label>
+                                <div class="col-sm-10">
+                                    <input type="text" name="sm_addrozetka_rozetka_adress" id="input-rozetka_adress" class="form-control" value="{{ sm_addrozetka_adress_file }}" readonly>
+                                </div>
+                            </div>
+                            <div class="form-group" >
+                                <label class="col-sm-2 control-label" for="input_name_company">{{ entry_product_one_iter }}
+                                    <a class="help" href="#" onclick="event.preventDefault()" data-toggle="popover" data-placement="b" title="" data-html="true" data-content="{{ help_product_one_iter }}" data-original-title="">
+                                        <i class="fa fa-question-circle" aria-hidden="true"></i></a>
+                                </label>
+                                <div class="col-sm-10">
+                                    <input type="text" name="sm_addrozetka_product_iter" id="input_name_company" class="form-control" placeholder="100" value="{{ sm_addrozetka_product_iter }}">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label" for="input-rozetka_adress">{{ text_adress }}
+                                    <a class="help" href="#" onclick="event.preventDefault()" data-toggle="popover" data-placement="b" title="" data-html="true" data-content="{{ help_adress }}" data-original-title="">
+                                        <i class="fa fa-question-circle" aria-hidden="true"></i></a>
+                                </label>
+                                <div class="col-sm-10">
+                                    <input type="text" name="sm_addrozetka_rozetka_adress" id="input-rozetka_adress" class="form-control" value="{{ sm_addrozetka_adress }}" readonly>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label" for="input-username">{{ entry_auth }}
+                                    <a class="help" href="#" onclick="event.preventDefault()" data-toggle="popover" data-placement="b" title="" data-html="true" data-content="{{ help_entry_auth }}" data-original-title="">
+                                        <i class="fa fa-question-circle" aria-hidden="true"></i></a>
+                                </label>
+                                <div class="col-sm-5">
+                                    <span><b>{{ entry_auth_username }}</b></span>
+                                    <input type="text" name="sm_addrozetka_auth_username" id="input-username" class="form-control" placeholder="{{ entry_auth_username }}" value="{{ sm_addrozetka_auth_username }}">
+                                </div>
+                                <div class="col-sm-5">
+                                    <span><b>{{ entry_auth_pass }}</b></span>
+                                    <input type="text" name="sm_addrozetka_auth_pass" id="input-firm_id" class="form-control" placeholder="{{ entry_auth_pass }}" value="{{ sm_addrozetka_auth_pass }}">
+                                </div>
+                            </div>
+
+
+                            <div class="form-group" >
+                                <label class="col-sm-2 control-label" for="input-username">{{ entry_language_ratio }}
+                                    <a class="help" href="#" onclick="event.preventDefault()" data-toggle="popover" data-placement="b" title="" data-html="true" data-content="{{ help_language_ratio }}" data-original-title="">
+                                        <i class="fa fa-question-circle" aria-hidden="true"></i></a>
+                                </label>
+                                <div class="col-sm-9" >
+                                    <div class="col-sm-12" >
+                                        <label class="col-sm-3 control-label" for="input-username">{{ text_leng_rozetka }}:</label>
+
+                                        <label class="col-sm-3 control-label" for="input-username">{{ text_lang_cod }}:</label>
+
+                                    </div>
+                                    {% for lang_rozetka in sm_addrozetka_lang_rozetka %}
+                                        <div class="col-sm-12 {% if lang_rozetka.code =='ru' %} required {% endif %}" >
+                                            <label class="col-sm-3 control-label" for="input-username">{{ lang_rozetka.name }}( {{ lang_rozetka.code }} )</label>
+                                            <div class="col-sm-3" >
+                                                <select name="sm_addrozetka_lang_ration[{{ lang_rozetka.code }}]" class="form-control">
+                                                    <option value="" selected="selected">{{ text_not_select }}</option>
+                                                    <!--  <option value="ru" >{{ language_ru }}</option>
+                          <option value="ua" >{{ language_ua }}</option> -->
+                                                    {% for language in  languages %}
+
+                                                        {% if sm_addrozetka_lang_ration[lang_rozetka.code] is defined  and language.code == sm_addrozetka_lang_ration[lang_rozetka.code] %}
+                                                            <option value="{{ language.code }}" selected="selected">{{ language.code }}</option>
+                                                        {% else %}
+                                                            <option value="{{ language.code }}">{{ language.code }}</option>
+                                                        {% endif %}
+                                                    {% endfor %}
+
+                                                </select>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+
+                                </div>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label" for="input_name_shop">{{ entry_name_shop }}
+                                    <a class="help" href="#" onclick="event.preventDefault()" data-toggle="popover" data-placement="b" title="" data-html="true" data-content="{{ help_name_shop }}" data-original-title="">
+                                        <i class="fa fa-question-circle" aria-hidden="true"></i></a>
+                                </label>
+                                <div class="col-sm-10">
+                                    <input type="text" name="sm_addrozetka_name_shop" id="input_name_shop" class="form-control" placeholder="{{ entry_name_shop }}" value="{{ sm_addrozetka_name_shop }}">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label" for="input_name_company">{{ entry_name_company }}
+                                    <a class="help" href="#" onclick="event.preventDefault()" data-toggle="popover" data-placement="b" title="" data-html="true" data-content="{{ help_name_company }}" data-original-title="">
+                                        <i class="fa fa-question-circle" aria-hidden="true"></i></a>
+                                </label>
+                                <div class="col-sm-10">
+                                    <input type="text" name="sm_addrozetka_name_company" id="input_name_company" class="form-control" placeholder="{{ entry_name_company }}" value="{{ sm_addrozetka_name_company }}">
+                                </div>
+                            </div>
+
+                            <div class="form-group hidden">
+                                <label class="col-sm-2 control-label">{{ entry_limit }}</label>
+                                <div class="col-sm-5">
+                                    <span><b>{{ entry_limit_start }}</b></span>
+                                    <input type="text" name="sm_addrozetka_limit_start" id="input-limit_start" class="form-control" placeholder="0" value="{{ sm_addrozetka_limit_start }}">
+                                </div>
+                                <div class="col-sm-5">
+                                    <span><b>{{ entry_limit_limit }}</b></span>
+                                    <input type="text" name="sm_addrozetka_limit_limit" id="input-limit_limit" class="form-control" placeholder="100" value="999999">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label" for="input-customer_group">{{ entry_customer_group }}
+                                    <a class="help" href="#" onclick="event.preventDefault()" data-toggle="popover" data-placement="b" title="" data-html="true" data-content="{{ help_customer_group }}" data-original-title="">
+                                        <i class="fa fa-question-circle" aria-hidden="true"></i></a>
+                                </label>
+                                <div class="col-sm-10">
+                                    <select name="sm_addrozetka_customer_group" id="input-customer_group" class="form-control">
+
+                                        {% for  customer_group in customer_groups %}
+                                            <option value="{{ customer_group.customer_group_id }}" {{ sm_addrozetka_customer_group == customer_group.customer_group_id?'selected="selected"':'' }}>{{ customer_group.name }}</option>
+                                        {% endfor %}
+
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label" for="input-main_category">{{ entry_main_category }}</label>
+                                <div class="col-sm-10">
+                                    <select name="sm_addrozetka_main_category" id="input-main_category" class="form-control">
+                                        {% if sm_addrozetka_main_category %}
+                                            <option value="1" selected="selected">{{ text_enabled }}</option>
+                                            <option value="0">{{ text_disabled }}</option>
+                                        {% else %}
+                                            <option value="1">{{ text_enabled }}</option>
+                                            <option value="0" selected="selected">{{ text_disabled }}</option>
+                                        {% endif %}
+                                    </select>
+                                </div>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label" for="input-param_type">{{ entry_attribute_type }}
+                                    <a class="help" href="#" onclick="event.preventDefault()" data-toggle="popover" data-placement="b" title="" data-html="true" data-content="{{ help_attribute_type }}" data-original-title="">
+                                        <i class="fa fa-question-circle" aria-hidden="true"></i></a>
+                                </label>
+                                <div class="col-sm-10">
+
+                                    <input  type="text" name="sm_addrozetka_param_name" value="{{ sm_addrozetka_param_name }}" placeholder="{{ text_category_rozetka }}" id="param-type-name"  class="form-control test" />
+                                    <input  type="hidden" name="sm_addrozetka_param_type" id="param-type-id"  class="cat-id" value="{{ sm_addrozetka_param_type }}" />
+
+
+
+
+                                    <!-- <select name="sm_addrozetka_param_type" id="input-param_type" class="form-control">
+
+                                        {% if sm_addrozetka_param_type == 0 %}
+                                            <option value="0" selected="selected">{{ text_none }}</option>
+                                        {% else %}
+                                            <option value="0">{{ text_none }}</option>
+                                        {% endif %}
+
+                                        {% for  attribute in attributes %}
+                                            {% if attribute.attribute_id == sm_addrozetka_param_type %}
+                                                <option value="{{ attribute.attribute_id }}" selected="selected">{{ attribute.name }}</option>
+                                            {% else %}
+                                                <option value="{{ attribute.attribute_id }}">{{ attribute.name }}</option>
+                                            {% endif %}
+                                        {% endfor %}
+
+                                    </select> -->
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label" for="input-param_view">{{ entry_attribute_view }}
+                                    <a class="help" href="#" onclick="event.preventDefault()" data-toggle="popover" data-placement="b" title="" data-html="true" data-content="{{ help_attribute_view }}" data-original-title="">
+                                        <i class="fa fa-question-circle" aria-hidden="true"></i></a>
+                                </label>
+                                <div class="col-sm-10">
+                                    <input  type="text" name="sm_addrozetka_param_view_name" value="{{ sm_addrozetka_param_view_name }}"  id="param-type-view-name"  class="form-control test" />
+                                    <input  type="hidden" name="sm_addrozetka_param_view" id="param-type-view"  class="cat-id" value="{{ sm_addrozetka_param_view }}" />
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="tab-pane" id="tab-connection">
+
+
+
+                            {% if CategoryRpzetkaLeng %}
+                                {{ text_cat_language }}
+                                {% for  cat_rozetka_leng in CategoryRpzetkaLeng %}
+                                    |  <span class="lang-cod">{{ cat_rozetka_leng.language_cod }}</span>
+                                {% endfor %}
+
+                            {% endif %}
+
+                            {% set connection_row = 0  %}
+                            <div class="form-group">
+
+
+
+                                <section>
+                                    <div class="rt-container">
+                                        <div class="col-rt-12">
+                                            <div class="Scriptcontent">
+
+                                                <!-- Start porgress bar HTML -->
+                                                <div class='bg'>
+                                                    <div class='html'>
+
+                                                    </div>
+                                                </div>
+                                                <!-- End progress bar -->
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+
+
+                                <label class="col-sm-2 control-label" for="button-export-rozetka">{{ entry_refresh_table_category }}
+                                    <a class="help" href="#" onclick="event.preventDefault()" data-toggle="popover" data-placement="b" title="" data-html="true" data-content="{{ help_language_cod_rozetka }}" data-original-title="">
+                                        <i class="fa fa-question-circle" aria-hidden="true"></i></a>
+                                </label>
+                                <div class="col-sm-4">
+                                    <button type="button" onclick="getCatRozetka(1,0);" id="button_refresh_category" data-toggle="tooltip" title="{{ entry_refresh_table_category }}" class="btn btn-success"><i class="fa fa fa-refresh"></i></button>
+                                </div>
+
+                                <label style=" text-align: right;" class="col-sm-3 control-label" for="input-parent">{{ entry_language_cod_rozetka }}
+                                    <a class="help" href="#" onclick="event.preventDefault()" data-toggle="popover" data-placement="b" title="" data-html="true" data-content="{{ help_language_cod_rozetka }}" data-original-title="">
+                                        <i class="fa fa-question-circle" aria-hidden="true"></i></a>
+                                </label>
+                                <div class="col-sm-2">
+                                    <select name="sm_addrozetka_language_cod" class="form-control language-cod-rozetka">
+
+
+                                        <option value="ru"  {% if  sm_addrozetka_language_cod == 'ru'%} selected="selected" {% endif %}>русский</option>
+                                        <option value="uk"  {% if  sm_addrozetka_language_cod == 'uk'%} selected="selected" {% endif %}>українська</option>
+                                        <option value="en"  {% if  sm_addrozetka_language_cod == 'en'%} selected="selected" {% endif %}> english</option>
+
+
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="wrap_sm_connection">
+
+                                {% for sm_connection_category in sm_connection_categories %}
+
+                                    <div  class="conn-row"  id="connection-row-{{ connection_row }}">
+                                        <div class="row">
+
+                                            <div class="col-sm-2">
+                                                <button type="button"  onclick="DeleteConnections({{ connection_row }},{{ sm_connection_category.rozetka_category_id }},{{ sm_connection_category.category_id }});"  data-toggle="tooltip" title="{{ button_remove }}" class="btn btn-danger"><i class="fa fa-minus-circle"></i></button>
+                                                <button type="button" id="get-option-{{ connection_row }}" onclick="GetOptions({{ connection_row }},{{ sm_connection_category.rozetka_category_id }},{{ sm_connection_category.category_id }});" data-toggle="tooltip" title="{{ 'Изменить' }}" class="btn btn-primary"><i class="fa fa-pencil"></i></button>
+
+                                            </div>
+
+                                            <label class="control-label col-sm-1" for="input-name">{{ text_category_rozetka }}</label>
+                                            <div class="col-sm-4">
+                                                <input disabled type="text" name="sm_connection[{{ connection_row }}][rozetka_category_name]" value="{{ sm_connection_category.rozetka_category_name }}" placeholder="{{ text_category_rozetka }}" id="input-name"  row="{{ connection_row }}" class="form-control test" />
+                                                <input disabled type="hidden" name="sm_connection[{{ connection_row }}][rozetka_category_id]" id="input-cat-id"  class="cat-id" value="{{ sm_connection_category.rozetka_category_id }}" />
+                                            </div>
+
+
+
+
+
+
+                                            <label style=" text-align: right;" class="col-sm-1 control-label" for="input-parent">{{ text_category_shop }}</label>
+                                            <div class="col-sm-4">
+                                                <input disabled type="text" name="sm_connection[{{ connection_row }}][category_name]" value="{{ sm_connection_category.category_name }}" placeholder="{{ text_category_rozetka }}" id="input-name-cat-shop"  row="{{ connection_row }}" class="form-control test" />
+                                                <input disabled type="hidden" name="sm_connection[{{ connection_row }}][category_id]" id="input-cat-id"  class="cat-shop-id" value="{{ sm_connection_category.category_id }}" />
+
+                                                <!--   <select disabled name="sm_connection[{{ connection_row }}][category_id]" class="form-control">
+                              {% for category in  sm_categories %}
+                                  {% if category.category_id == sm_connection_category.category_id %}
+                                    <option value="{{ category.category_id }}" selected="selected">{{ category.name }}</option>
+                                  {% else %}
+                                    <option value="{{ category.category_id }}">{{ category.name }}</option>
+                                  {% endif %}
+                              {% endfor %}
+                          </select> -->
+                                            </div>
+                                        </div>
+                                        <div id="options-{{ connection_row }}"> </div>
+
+
+
+                                    </div>
+                                    {% set connection_row = connection_row +1 %}
+                                {% endfor %}
+
+
+                            </div>
+
+                            <div class="col-sm-12 text-right">
+                                <label style=" text-align: right;" class="create-connection" for="input-parent">{{ text_create_connection }}</label>
+                                <button type="button" onclick="addConnection();" data-toggle="tooltip" title="{{ button_add }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i></button>
+                            </div>
+
+
+                        </div>
+                        <div class="tab-pane" id="tab-replace">
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label" for="input-param_view"><span data-toggle="tooltip" title="{{ help_replace_img }}">{{ entry_attribute_replace_img }}</span></label>
+                                <textarea style ="width: 150px; height: 250px" name="sm_addrozetka_replace_img" >{{ sm_addrozetka_replace_img }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script type="text/javascript"><!--
+    var connection_row = {{ connection_row }};
+
+    function addConnection() {
+        html  = '<div  class="conn-row" id="connection-row-' + connection_row + '">';
+        html  += '<div class="form-group">';
+        html  += '  <div class="row">';
+        html  += '<div class="col-sm-2"></div>';
+        html  += '     <label class="control-label col-sm-1" for="input-name">{{ text_category_rozetka }}</label>';
+        html  += '     <div class="col-sm-4">';
+        html  += '       <input type="text" name="" value="" placeholder="{{ text_category_rozetka }}" id="input-name"  class="form-control test" />';
+        html  += '       <input type="hidden" name="sm_connection[' + connection_row + '][rozetka_category_id]" id="input-cat-id"  class="cat-id" value="" />';
+        html  += '     </div>';
+
+        html  += '  <label style=" text-align: right;" class="col-sm-1 control-label" for="input-parent">{{ text_category_shop }}</label>';
+        html  += '  <div class="col-sm-4">';
+        html  += '        <input type="text" name="" value="" placeholder="{{ text_category_shop }}" id="input-name-cat-shop"  class="form-control test" />';
+        html  += '       <input type="hidden" name="sm_connection[' + connection_row + '][category_id]" id="input-cat-shop-id"  class="cat-shop-id" value="" />';
+
+        html  += '</div>';
+
+        html  += '  </div>';
+        html  += ' </div>';
+
+        html  += ' <div class="form-group">';
+        html  += ' <div class="row">';
+        html  += ' <div class="col-sm-12">';
+        html  += ' <label style=" text-align: right;" class="col-sm-2 control-label" for="input-parent">{{ text_option_id }}</label>';
+
+
+
+        html  += '  <div class="col-sm-4">';
+        html  += '  <div class="well well-sm product-options-' + connection_row + '" style="height: 150px; overflow: auto;">';
+        html  += '<span class="GetProductOptions-' + connection_row + '" onClick="GetProductOptions(' + connection_row + ');" >Загрузить опции</span> ';
+
+        html  += '   </div>';
+
+
+
+
+        html  += ' </div></div></div></div>';
+
+        html  += '  <fieldset>';
+        html  += '  <div class="row">';
+        html  += '   <div class="col-sm-6">';
+
+        html  += ' <div class="form-group">';
+        html  += ' <div class="panel-heading">';
+
+        html  += '    <h4>Генерация названия товара </h4>';
+        html  += '</div>';
+
+        html  += '<div class="col-sm-10">';
+        html  += '     <label class="col-sm-6 control-label"><span data-toggle="tooltip" title="{{ help_product_name_val }}">{{ 'Формировать название с поля Имя товара' }}</span></label>';
+        html  += '     <label class="radio-inline">';
+        html  += '        <input type="radio" name="sm_connection[' + connection_row + '][options][option_product_name]" value="1" />';
+        html  += '        {{ text_yes }}';
+        html  += '     </label>';
+        html  += '     <label class="radio-inline">';
+        html  += '        <input type="radio" name="sm_connection[' + connection_row + '][options][option_product_name]" value="0" checked="checked" />';
+        html  += '        {{ text_no }}';
+        html  += '     </label>';
+        html  += '</div>';
+
+        html  += '<div class="col-sm-10">';
+        html  += '    <label class="col-sm-6 control-label">{{ 'Заменять символ "-" на "_" ' }}</label>';
+        html  += '<label class="radio-inline">';
+        html  += '<input type="radio" name="sm_connection[' + connection_row + '][options][def_name]" value="1"  />';
+        html  += '    {{ text_yes }}';
+        html  += '</label>';
+        html  += '<label class="radio-inline">';
+        html  += '<input type="radio" name="sm_connection[' + connection_row + '][options][def_name]" value="0" checked="checked"/>';
+        html  += '    {{ text_no }}';
+        html  += '</label>';
+        html  += '</div>';
+        html  += ' <div class="col-sm-12">';
+        html  += '     <label class="col-sm-6 control-label"><span data-toggle="tooltip" title="{{ help_description_name }}">{{ 'Шаблон названия товара для файла' }}</span></label>';
+        html  += '  <p>Можно использовать переменные:<br> {type} - значение атрибуто который настроен как тип товара, <br> {name} - название товара,<br> {option} - значение опции в разрезе которой формируется товар,<br> {manufacturer} - название производителя,<br> {sku} - поле sku или артикул,<br>  {model} - иодель товара <br>,{attr_XXX} - значение определенного атрибута на товаре где ХХХ - это ID этого самого атрибута</p>';
+
+        html  += '<input class="col-sm-12"  name="sm_connection['+ connection_row +'][options][description_name]" value="">';
+        html  += ' </div>';
+        html  += '</div>';
+        html  += '</div>';
+
+
+        html  += '<div class="col-sm-6">';
+        html  += '    <div  class="form-group">';
+        html  += '    <div style="border-left: 1px solid #e2e2e2; text-align:center;" class="panel-heading">';
+        html  += '    <h4 >Другие настройки </h4>';
+        html  += '</div>';
+        html  += ' <div class="col-sm-10">';
+        html  += '     <label class="col-sm-6 control-label"><span data-toggle="tooltip" title="{{ help_markup }}">{{ 'Наценка на товар в процентах ' }}</span></label>';
+        html  += '<input style="margin: 5px;" name="sm_connection['+ connection_row +'][options][markup]" value="">';
+        html  += ' </div>';
+
+        html  += '<div class="col-sm-10">';
+        html  += '    <label class="col-sm-6 control-label">{{ 'Добавлять наценку только на товары с акционной стоимостью ' }}</label>';
+        html  += '    <label class="radio-inline">';
+        html  += '       <input type="radio" name="sm_connection[' + connection_row + '][options][add_markup_action]" value="1" />';
+        html  += '       {{ text_yes }}';
+        html  += '    </label>';
+        html  += '    <label class="radio-inline">';
+        html  += '       <input type="radio" name="sm_connection[' + connection_row + '][options][add_markup_action]" value="0" checked="checked" />';
+        html  += '       {{ text_no }}';
+        html  += '    </label>';
+        html  += '</div>';
+
+        html  += '<div class="col-sm-10">';
+        html  += '    <label class="col-sm-6 control-label">{{ 'Пропускать товары с остатком меньше или равно 0' }}</label>';
+        html  += '    <label class="radio-inline">';
+        html  += '       <input type="radio" name="sm_connection[' + connection_row + '][options][get_product_quantity]" value="1" />';
+        html  += '       {{ text_yes }}';
+        html  += '    </label>';
+        html  += '    <label class="radio-inline">';
+        html  += '       <input type="radio" name="sm_connection[' + connection_row + '][options][get_product_quantity]" value="0" checked="checked" />';
+        html  += '       {{ text_no }}';
+        html  += '    </label>';
+        html  += '</div>';
+
+        html  += '<div class="col-sm-10">';
+        html  += '    <label class="col-sm-6 control-label">{{ 'Выгружать акционную стоимость' }}</label>';
+        html  += '    <label class="radio-inline">';
+        html  += '       <input type="radio" name="sm_connection[' + connection_row + '][options][get_price_spesial]" value="1" />';
+        html  += '       {{ text_yes }}';
+        html  += '    </label>';
+        html  += '    <label class="radio-inline">';
+        html  += '       <input type="radio" name="sm_connection[' + connection_row + '][options][get_price_spesial]" value="0" checked="checked" />';
+        html  += '       {{ text_no }}';
+        html  += '    </label>';
+        html  += '</div>';
+
+        html  += ' </div>';
+        html  += '</div>';
+
+
+        html  += '</div>';
+        html  += '<div class="col-sm-2">';
+        html  += '<button type="button" onclick="$(\'#connection-row-' + connection_row + ', .tooltip\').remove();" data-toggle="tooltip" title="{{ button_remove }}" class="btn btn-danger"><i class="fa fa-minus-circle"></i></button>';
+        html  += '</div>';
+
+        html  += ' </fieldset>';
+
+
+        html  += '</div>';
+
+
+        $('#wrap_sm_connection').append(html);
+        //  getRozetkaCat(connection_row);
+        connection_row++;
+    }
+    //--></script>
+
+<script type="text/javascript"><!--
+    $('#button_refresh_category_1').on('click', function() {
+        $.ajax({
+            url: 'index.php?route=extension/feed/sm_addrozetka/addRozetkaCategoryDataBase&user_token={{ user_token }}',
+            type: 'post',
+            dataType: 'json',
+            data: 'work=start_refresh_rozetka',
+            beforeSend: function() {
+                $('#button_refresh_category').button('loading');
+            },
+            complete: function() {
+                $('#button_refresh_category').button('reset');
+            },
+            success: function(json) {
+                if (json['error']) {
+                    $('#content > .container-fluid').prepend('<div class="alert alert-danger"><i class="fa fa-exclamation-circle"></i> ' + json['error'] + ' <button type="button" class="close" data-dismiss="alert">&times;</button></div>');
+                }
+                if (json['success']) {
+                    $('#content > .container-fluid').prepend('<div class="alert alert-success"><i class="fa fa-check-circle"></i> ' + json['success'] + ' <button type="button" class="close" data-dismiss="alert">&times;</button></div>');
+                }
+            }
+        });
+    });
+    var i =0;
+    function getCatRozetka(page,totalCount) {
+
+        language_cod = $('.language-cod-rozetka').find(":selected").val();
+
+        if(totalCount > 0){
+            i = i+20/(totalCount/100);
+            x= i +'%';
+
+            $('.bg').width(x);
+        }
+
+        $.ajax({
+            url: 'index.php?route=extension/feed/sm_addrozetka/addRozetkaCategoryDataBase&user_token={{ user_token }}',
+            type: 'post',
+            dataType: 'json',
+            data: {'page':page,'work':'start_refresh_rozetka','language_cod':language_cod},
+            beforeSend: function() {
+                $('#button_refresh_category').button('loading');
+            },
+            complete: function() {
+
+            },
+            success: function(json) {
+                console.log(json );
+                if (json['error']) {
+                    $('#content > .container-fluid').prepend('<div class="alert alert-danger"><i class="fa fa-exclamation-circle"></i> ' + json['error'] + ' <button type="button" class="close" data-dismiss="alert">&times;</button></div>');
+                }
+                if (json['success']) {
+                    $('#content > .container-fluid').prepend('<div class="alert alert-success"><i class="fa fa-check-circle"></i> ' + json['success'] + ' <button type="button" class="close" data-dismiss="alert">&times;</button></div>');
+                    $('#button_refresh_category').button('reset');
+                    $('.html').text('Загружено 100% категорий!');
+                    $('.create-connection').show();
+                }
+                console.log(json );
+                if(json['page'] != undefined && json['page']['page'] > 0){
+                    console.log('page='+json['page']['page'] );
+
+
+                    getCatRozetka(json['page']['page'],json['page']['totalCount']);
+                }
+
+            }
+        });
+    }
+
+
+
+
+    function genFeed(count,categories,width = 0) {
+        var elem = document.getElementById("myBar");
+
+
+        if(count == 0){ count=0;
+            $('.create').toggle();
+            $('.load-gif').toggle();
+        }
+
+        $.ajax({
+            url: 'index.php?route=extension/feed/sm_addrozetka/genintofile&user_token={{ user_token }}',
+            type: 'POST',
+            dataType: 'json',
+            data: {'count':count,
+                'categories':categories},
+            success: function (success_json) {
+
+                if(success_json == 'finish') {
+
+
+                    width = 100;
+                    frame(width);
+
+                    //genFeed(success_json.count,success_json.categories,width);
+
+
+                    $('.create').toggle();
+                    $('.load-gif').toggle();
+                    $('.success').show();
+                } else {
+                    if(success_json.categories != ''){
+
+
+                        width = width + {{  all_product_total }};
+                        frame(width);
+                        genFeed(success_json.count,success_json.categories,width);
+
+                    } else {
+
+                        width = 100;
+                        frame(width);
+
+                        genFeed(success_json.count,success_json.categories,width);
+
+                    }
+                }
+            }
+        });
+
+        function frame(width) {
+            //console.log('eee ='+width);
+            if (width >= 101) {
+                // clearInterval(id);
+            } else {
+                //width ++;
+                // console.log('errrr ='+width);
+                elem.style.width = width + '%';
+            }
+        }
+    }
+
+    function GetOptions(connection_row, rozetka_category_id, category_id){
+        $.ajax({
+            url: 'index.php?route=extension/feed/sm_addrozetka/GetOptions&user_token={{ user_token }}',
+            type: 'post',
+            dataType: 'json',
+            data: {'rozetka_category_id':rozetka_category_id,
+                'connection_row':connection_row,
+                'category_id':category_id},
+            beforeSend: function() {
+                $('#button_get_options_'+connection_row).button('loading');
+            },
+            complete: function() {
+                $('#button_get_options_'+connection_row).button('reset');
+            },
+            success: function(json) {
+                $( "#connection-row-"+connection_row+" input").removeAttr("disabled");
+                $( "#connection-row-"+connection_row+" select").removeAttr("disabled");
+                $('#options-'+connection_row).append(json);
+                $('#get-option-'+connection_row).removeAttr('onclick');
+                $( "#get-option-"+connection_row ).click(function() {
+                    $( "#options-"+connection_row ).slideToggle( "fast" );
+
+
+                });
+            }
+        });
+    }
+
+    function DeleteConnections(connection_row, rozetka_category_id, category_id){
+        $.ajax({
+            url: 'index.php?route=extension/feed/sm_addrozetka/DeleteConnections&user_token={{ user_token }}',
+            type: 'post',
+            dataType: 'json',
+            data: {'rozetka_category_id':rozetka_category_id,
+                'connection_row':connection_row,
+                'category_id':category_id},
+            beforeSend: function() {
+                $('#button_get_options_'+connection_row).button('loading');
+            },
+            complete: function() {
+                $('#button_get_options_'+connection_row).button('reset');
+            },
+            success: function(json) {
+                $('#connection-row-'+connection_row+', .tooltip').remove();
+
+            }
+        });
+    }
+    function ExportSettings(){
+        window.location.replace('index.php?route=extension/feed/sm_addrozetka/Export_Database&user_token={{ user_token }}');
+
+    }
+
+    function GetProductOptions(connection_row){
+        $.ajax({
+            url: 'index.php?route=extension/feed/sm_addrozetka/GetProductOptions&user_token={{ user_token }}',
+            type: 'post',
+            dataType: 'json',
+            data: {'connection_row':connection_row},
+            success: function(json) {
+
+
+                $('.product-options-'+connection_row).append(json);
+                $('.GetProductOptions-'+connection_row).hide();
+
+            }
+        });
+    }
+
+
+
+    $('#wrap_sm_connection').on('mouseenter', '.test', function () {
+
+        $('input#input-name').parent().find("ul").hide();
+        $('input#input-name').autocomplete({
+            'source': function (request, response) {
+                $.ajax({
+                    url: 'index.php?route=extension/feed/sm_addrozetka/autocomplete&user_token={{ user_token }}&filter_name=' + encodeURIComponent(request),
+                    dataType: 'json',
+
+                    success: function (json) {
+                        json.unshift({
+                            cat_id: 0,
+                            name: '{{ text_none }}'
+                        });
+
+                        response($.map(json, function (item) {
+                            return {
+                                label: item['name'],
+                                value: item['cat_id']
+                            }
+                        }));
+                    }
+
+                });
+            },
+            'select': function (item) {
+                console.log('123');
+                //  $('input#input-name').val(item['label']);
+                //  $('input#input-cat-id').val(item['value']);
+                $(this).val(item['label']);
+                $(this).parent().find('.cat-id').val(item['value']);
+            }
+        });
+        /* ------ */
+        $('input#input-name-cat-shop').parent().find("ul").hide();
+        $('input#input-name-cat-shop').autocomplete({
+            'source': function (request, response) {
+                $.ajax({
+                    url: 'index.php?route=extension/feed/sm_addrozetka/autocompleteCatShop&user_token={{ user_token }}&filter_name=' + encodeURIComponent(request),
+                    dataType: 'json',
+
+                    success: function (json) {
+                        json.unshift({
+                            cat_id: 0,
+                            name: '{{ text_none }}'
+                        });
+
+                        response($.map(json, function (item) {
+                            return {
+                                label: item['name'],
+                                value: item['category_id']
+                            }
+                        }));
+                    }
+
+                });
+            },
+            'select': function (item) {
+                // console.log('123');
+                //  $('input#input-name').val(item['label']);
+                //  $('input#input-cat-id').val(item['value']);
+                $(this).val(item['label']);
+                $(this).parent().find('.cat-shop-id').val(item['value']);
+            }
+        });
+
+
+    });
+
+
+
+
+
+    //визиваэмо кожен раз при змыны в інпуті
+    $('input#input-name').autocomplete({
+        'source': function (request, response) {
+
+            //   $('#input-name').attr('row');
+
+        }
+    });
+
+
+
+
+
+    $('input[name=\'sm_connection[0][rozetka_category_name]\']').autocomplete({
+
+        'source': function(request, response) {
+
+            $.ajax({
+                url: 'index.php?route=extension/feed/sm_addrozetka/autocomplete&user_token={{ user_token }}&filter_name=' + encodeURIComponent(request),
+                dataType: 'json',
+                success: function(json) {
+                    response($.map(json, function(item) {
+                        return {
+                            label: item['name'],
+                            value: item['cat_id']
+                        }
+                    }));
+                }
+            });
+        },
+        'select': function(item) {
+            console.log('2222');
+            $('#input-name').val(item['label']);
+        }
+    });
+
+    $('input[name=\'sm_addrozetka_param_name\']').autocomplete({
+
+        'source': function(request, response) {
+            $.ajax({
+                url: 'index.php?route=catalog/attribute/autocomplete&user_token={{ user_token }}&filter_name=' + encodeURIComponent(request),
+                dataType: 'json',
+                success: function(json) {
+                    response($.map(json, function(item) {
+                        return {
+                            category: item.attribute_group,
+                            label: item.name,
+                            value: item.attribute_id
+                        }
+                    }));
+                }
+            });
+        },
+        'select': function(item) {
+            $('#param-type-name').val(item['label']);
+            $('#param-type-id').val(item['value']);
+        }
+    });
+    $('input[name=\'sm_addrozetka_param_view_name\']').autocomplete({
+
+        'source': function(request, response) {
+            $.ajax({
+                url: 'index.php?route=catalog/attribute/autocomplete&user_token={{ user_token }}&filter_name=' + encodeURIComponent(request),
+                dataType: 'json',
+                success: function(json) {
+                    response($.map(json, function(item) {
+                        return {
+                            category: item.attribute_group,
+                            label: item.name,
+                            value: item.attribute_id
+                        }
+                    }));
+                }
+            });
+        },
+        'select': function(item) {
+            $('#param-type-view-name').val(item['label']);
+            $('#param-type-view').val(item['value']);
+        }
+    });
+
+    $(document).ready(function(){
+        $('.help').click(hideTooltip).popover();
+        // $('.footer_sm').click(hideTooltip).popover();
+        //  $('.help-ico').click(hideTooltip).popover();
+        function hideTooltip(){
+            setTimeout(function(){
+                $('h3 .close-tooltipe').click(function(){
+                    $(this).closest('.popover').siblings('.test').trigger('click');
+                });
+            },400)
+        };
+        $( '.button-restore-open' ).click(function() {
+            $( '.restore-form' ).slideToggle( "fast" );
+        });
+
+    });
+
+
+    //--></script>
+{{ footer }}
+<style>
+    .bg {
+        background-color: #fff;
+        width: 0%;
+        height: 30px;
+
+    }
+
+    .left {
+        float: left;
+    }
+
+    .right {
+        float: right;
+    }
+
+    .bg .html {
+        line-height: 13px;
+        margin: auto;
+        padding-left: 50%;
+        padding-left: 50%;
+        background: -webkit-linear-gradient(
+                135deg,
+                #009999 25%, #008283 25%,
+                #008283 50%, #009999 50%,
+                #009999 75%, #008283 75%
+        );
+
+        background: -moz-linear-gradient(
+                135deg,
+                #009999 25%, #008283 25%,
+                #008283 50%, #009999 50%,
+                #009999 75%, #008283 75%
+        );
+
+        background: -o-linear-gradient(
+                135deg,
+                #009999 25%, #008283 25%,
+                #008283 50%, #009999 50%,
+                #009999 75%, #008283 75%
+        );
+
+        width: 100%;
+        height: 15px;
+        line-height: 30px;
+        color: #fff;
+        background-size: 50px 50px;
+
+
+
+        -webkit-animation: bar-animation 3s linear infinite;
+
+    }
+
+
+    @-webkit-keyframes bar-animation {
+        0% {
+            background-position: 0 0;
+        }
+        100% {
+            background-position: 50px 50px;
+        }
+    }
+    .lang-cod {
+        background-color: #4cb64c;
+        padding: 0 5px 2px 5px;
+        color: #fff;
+        border-radius: 3px;
+    }
+    .popover  {
+        width: 100%;
+    }
+    .create-connection {
+        color:red;
+        display:none
+    }
+    .restore-form label,.restore-form input{
+        padding:9px;
+    }
+
+</style>
+

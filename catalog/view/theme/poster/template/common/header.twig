@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html dir="{{ direction }}" lang="{{ lang }}">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>{{ title }}</title>
+{% if robots %}
+<meta name="robots" content="{{ robots }}" />
+{% endif %}
+<base href="{{ base }}" />
+{% if description %}
+<meta name="description" content="{{ description }}" />
+{% endif %}
+{% if keywords %}
+<meta name="keywords" content="{{ keywords }}" />
+{% endif %}
+<meta property="og:site_name" content="{{ name }}" />
+<script src="catalog/view/javascript/jquery/jquery-2.1.1.min.js"></script>
+<link href="catalog/view/javascript/bootstrap/css/bootstrap.min.css" rel="stylesheet" media="screen" />
+<script src="catalog/view/javascript/bootstrap/js/bootstrap.min.js"></script>
+<!-- Прелоадер -->
+<script>window.onload = function () { document.body.classList.add('loaded_hiding'); window.setTimeout(function () { document.body.classList.add('loaded'); document.body.classList.remove('loaded_hiding'); }, 500);}</script>
+<!-- Скролл вверх -->
+<script src="catalog/view/theme/poster/js/scrolltotop.js"></script>
+<link href="catalog/view/javascript/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+<link href="catalog/view/theme/poster/stylesheet/stylesheet.css" rel="stylesheet">
+<script src="catalog/view/theme/poster/js/menucategory.js"></script>
+<script src="catalog/view/theme/poster/js/mobilemenu.js"></script>
+<script>$(function() {$('#menu').mmenu();});</script>
+<!-- Затемнение при нажатии на кнопку Каталог товаров -->
+<script>$(function(){$(".col-ver").on("click",function(){var a=$(this),b=a.find("ul.ul-top-items");a.next().css({display:"block"}).animate({opacity:+!b.is(":hidden")},200).click(function(){b.hide();$(this).animate({opacity:0},200,function(){this.style.display="none"})})})});</script>
+{% for style in styles %}
+<link href="{{ style.href }}" type="text/css" rel="{{ style.rel }}" media="{{ style.media }}" />
+{% endfor %}
+{% for script in scripts %}
+<script src="{{ script }}"></script>
+{% endfor %}
+<script src="catalog/view/theme/poster/js/common.js"></script>
+{% for link in links %}
+<link href="{{ link.href }}" rel="{{ link.rel }}" />
+{% endfor %}
+{% for analytic in analytics %}
+{{ analytic }}
+{% endfor %}
+<style>
+.btn-quick-order i {margin-right:3px}
+.product-list .fastorder{text-align:left}
+.product-grid .fastorder, .swiper-products .fastorder{text-align:-webkit-center}
+#popup-quickorder .price-quantity-quickorder .price_fast, #popup-quickorder .price-quantity-quickorder .special_fast {border-radius:3px}
+#popup-quickorder {box-shadow:0 0 0 6px rgba(153,153,153,.3);border:1px solid rgba(0,0,0,.2);border-radius:6px}
+#product-product .btn-quick-order {width:250px}
+.catalog-section:hover .catalog-section__caption{color:{{text_ssilmenuhover}}}
+.product-thumb .btn-quick-order {max-width:215px}
+.btn-quick-order {text-align:-webkit-center;height:35px}
+.fastorder {padding:5px 0px}
+#ksktg .swiper-viewport .swiper-button-next, #ksktg .swiper-viewport .swiper-button-prev {top:95px}
+#ksktg .swiper-pagination-bullet,#ftrd .swiper-pagination-bullet, #carouselposter .swiper-pagination-bullet{display:none}
+.swiper-viewport .swiper-button-prev{left:20px}
+header,.brcontainer,#column-bottom h2 span.line span,#mmodule h2 span.line span,table.features td.name span strong,table.features td.name span,h2 span.line span{background:{{ text_background}}}
+.ep-white,.breadcrumb{background-color:{{ text_background}}}
+.socseti2 i,.socseti2 i:hover {color:{{text_zagolovok}}}
+.langua .user-panel__link,.valuta i, .langua i {color:{{text_ssilmenu}}}
+.ep-contact:before {color:{{ text_tsvetikonkihvr }}}
+.form-control-search {border:1px solid {{ text_tsvetpoisk }}}
+.btn-default-search {border-color:{{ text_tsvetpoisk }}}
+.search-wrapper button {background:{{ text_tsvetpoisk }}}
+.search-wrapper button:hover {background:{{ text_tsvetpoiskhover }}}
+.btn-default-search {background:{{ text_tsvetpoisk }}}
+.btn-default-search:hover {background:{{ text_tsvetpoiskhover }}}
+.dropdown-menu>li>a:hover {color:{{text_ssilmenuhover}}}
+.topshop {background:{{text_fonshapka}};color:{{text_cvetshapka}}}
+.mm-navbar {background:{{text_dopcvet}};color:#fff}
+.nav-container .navigation .btn {background-color:{{text_osncvet}}}
+.swiper-pagination-bullet-active {background:{{text_osncvet}}}
+.swiper-pagination-bullet-active:hover {background:{{text_dopcvet}}}
+.swiper-pagination-bullet{background:{{text_osncvet}};box-shadow:inset 0 0 0px rgba(0,0,0,0.3)}
+.swiper-pagination-bullet:hover{background:{{text_dopcvet}}}
+.swiper-pagination{bottom:10px}
+.nav-container .navigation .btn:hover {background-color:{{text_dopcvet}}}
+.cms-list a:hover,a:active,a:hover,a:focus{color:{{text_ssilmenuhover}}}
+a,.cms-list a{color:{{text_ssilmenu}}}
+.live-search ul li .product-price .price,.product-thumb .price, .add2cart .price {color:{{ text_tsvetceni }}}
+.red {background-color:{{ text_korzinakolvo }}}
+.nav-item .nav-link .fa {color:{{ text_korzina }}}
+.top-line .pages li a:after  {background-color:{{ text_tsvetikonki }}}
+.compareheader i, .wishlistheader i, .kabin i {color:{{ text_tsvetikonki }}}
+.add-to-wish, .add-to-comp {background:{{ text_tsvetdopknopki }}}
+.controls a:hover{background:{{ text_tsvetdopknopkihover }}}
+.sresp{display:inline-block;text-align:center}
+.owl-carousel{background:#fafafa}
+.swiper-pager{position:static}
+html{overflow-x:hidden}
+@media (min-width: 769px) {
+.nav-tabs>li.active>a, .nav-tabs>li.active>a:focus,.nav-tabs>li.active>a:hover{border-top: 2px solid {{ text_osncvet }}}
+}
+@media screen and (max-width: 768px) and (min-width: 0px){
+.nav-tabs>li.active>a,.nav-tabs>li.active>a:focus,.nav-tabs>li.active>a:hover{border-left:2px solid {{ text_osncvet }}}
+}
+.promos ul li .ep-promo-txt h5, .caption h4 a,.product-thumb h4 {color:{{ text_dopcvet }}}
+.shop-controls .badge,.navigation .cd-dropdown-trigger,.cd-dropdown h2,.navigation .cd-dropdown-trigger:hover,.badge.low-price{background-color:{{ text_dopcvet }}}
+.list-group-item.active,.list-group-item.active:focus,.list-group-item.active:hover{background-color:{{ text_tsvetikonki }};border-color:{{ text_tsvetikonki }}}
+.btn-default.active,.btn-default.active:hover,.btn-default.active:focus,.btn-default.active:active{color:{{ text_dopcvet }}}
+.cd-dropdown.dropdown-is-active {border-bottom: 2px solid {{ text_dopcvet }}}
+.go-back span,.wide_horizontal_menu .flexMenu-viewMore .flexMenu-popup a:hover{background:{{ text_dopcvet }}}
+@media screen and (min-width: 1023px) {
+.wide_horizontal_menu .cd-dropdown-content > .has-children > a:hover, .wide_horizontal_menu .cd-dropdown-content > li.flexMenu-viewMore > a:hover{background:{{ text_dopcvet }}}
+.wide_horizontal_menu .cd-dropdown-content > .has-children > a.is-active {background-color:{{ text_dopcvet }}}
+}
+.pagination>.active>a,.pagination>.active>a:focus,.pagination>.active>a:hover,.pagination>.active>span,.pagination>.active>span:focus,.pagination>.active>span:hover {background-color:{{ text_dopcvet }};border-color:{{ text_dopcvet }}}
+.pagination>li>a:hover,.pagination>li>span:hover {color: {{ text_dopcvet }};}.pagination>li>a:focus, .pagination>li>span:focus,.pagination>li>a,.pagination>li>span {color:{{ text_dopcvet }}}
+footer .widget ul li a,.contact,footer .widget .contact strong,footer p{color: {{ text_textpodvala }}}
+footer .widget ul li a:hover,footer h5,.magpodval {color:{{ text_zagpodvala }}}
+footer {background-color:{{ text_fonpodvala }}}
+.controls button.add-to-cart-btn,.btn-primary{background-color:{{ text_tsvetknopki }}}
+.controls button.add-to-cart-btn:hover,.controls button.add-to-cart-btn:active,.controls button.add-to-cart-btn:focus,.btn-primary.active.focus,.btn-primary.active:focus,.btn-primary.active:hover,.btn-primary:active.focus,.btn-primary:active:focus,.btn-primary:active:hover,.open>.dropdown-toggle.btn-primary.focus,.open>.dropdown-toggle.btn-primary:focus,.open>.dropdown-toggle.btn-primary:hover,.btn-primary.focus,.btn-primary:focus,.btn-primary:hover,.btn-primary:active, .btn-primary:focus,.btn-primary.active,.btn-primary:active,.open>.dropdown-toggle.btn-primary{background-color:{{ text_tsvetknopkihover }}}
+.owl-wrapper-outer {border: 0px solid #fff;}
+@media screen and (min-width:680px) and (max-width: 900px){.tab_three .catalog-item {width:50%}}
+.modal-open {padding-right:0px !important}
+.modal {padding-right:0px !important}
+html{overflow-y:scroll}
+body {color:#464646;margin-right:0px !important}
+/* Стикеры */
+.label_action {background:{{poster_specsticker}};color:{{poster_specstickertext}}}
+.label_sale {background:{{poster_specstickerjan}};color:{{poster_specstickertextjan}}}
+.label_new {background:{{poster_specstickerisbn}};color:{{poster_specstickertextisbn}}}
+.label_hit {background:{{poster_specstickermpn}};color:{{poster_specstickertextmpn}}}
+/* OC Filter */
+.noUi-connect{box-shadow:inset 0 0 0 0 rgba(51,51,51,.45)}
+.selected-options .ocfilter-option{font-size:13px;line-height:1.2;padding: 3px 5px}
+.ocfilter-option label{font-size:13px;color:#212121;height:20px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;line-height:15px;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.ocfilter-option .ocf-option-name{margin-bottom:15px;font-size:14px}
+.noUi-target{border-radius:4px;border:0px solid #D3D3D3;box-shadow:inset 0 0 0 #F0F0F0, 0 3px 6px -5px #bbb}
+.noUi-connect{height:3px}
+.noUi-horizontal .noUi-handle{width:22px;height:22px;border-radius:22px;left:-11px;top:-9px}
+.noUi-handle:after,.noUi-handle:before{width:0px}
+.noUi-background{height:3px;box-shadow:inset 0 0 0 #f0f0f0;z-index:0}
+.ocfilter-option >.btn-danger{height:20px;margin-top:3px;margin-bottom:3px;font-size:11px;border-radius:2px;min-width:70px}
+.ocfilter-option span{padding-right:5px}
+.ocfilter-option >.btn-danger i{font-size:11px}
+.noUi-connect{background:{{ text_dopcvet }}}
+.scale{margin-bottom:15px}
+.noUi-pips-horizontal{display:none}
+.ocfilter-option label small{float:right;background-color:#f8f9fa;padding:.25em .4em;color:#212121;font-size:12px}
+.ocfilter-option label.ocf-selected{color: {{ text_dopcvet }}}
+.panel-default>.panel-heading{border:0;text-transform:uppercase;background:#f8f8f8}
+/* Swiper */
+.swiper-container{border-radius:5px}
+.swiper-viewport{border:0;margin:10px 0 10px;background:none;z-index:1;border-radius:4px;width: 100%;position: relative;overflow: visible;box-shadow: 0 0px 0px rgba(0,0,0,0)}
+.alert-success{color: #212121;background-color: #fff;border-color:#f3b5ad;font-size:13px}
+.alert-danger{color: #212121;background-color:#fff;border-color:#f3b5ad}
+.dropdown-is-active{z-index:16}
+.ocf-offcanvas{z-index:8}
+@media screen and (min-width: 0px) and (max-width: 767px) {.swiper-button-next:before,.swiper-button-prev:before {width:20px;height:20px;font-size: 20px}}
+@media (min-width: 768px) {.swiper-button-next:before,.swiper-button-prev:before {width:40px;height:40px;font-size:40px}}
+/* Simple */
+.simplecheckout-left-column,.simplecheckout-right-column{border:1px solid #dfe4eb;padding:15px;background:#fff;margin-bottom:10px}
+.simplecheckout-cart-total,.simplecheckout-cart{background:#fff}
+.simplecheckout-button-block,.simpleregister-button-block{background:none}
+.simple-content{margin:0px 0px}
+.simple-content .checkout-heading{background-color:#f8f8f8;border-color:#dfe4eb;color:#212121;border-top-left-radius:0px;border-top-right-radius:0px;text-transform:uppercase;font-weight:bold;border:0}
+.simplecheckout-cart th {border-bottom:1px solid #dfe4eb;background-color:#f8f8f8;color:#212121}
+.simplecheckout-error-text {font-size:12px;color:#ef4c38}
+@media screen and (min-width:0px) and (max-width:767px) {.simplecheckout-cart td.total,.simplecheckout-cart .total{display:none} }
+@media (min-width: 768px) {.simplecheckout-cart td.total,.simplecheckout-cart .total{display: table-cell !important}}
+.simplecheckout-cart-total{border-right:1px solid #dfe4eb;border-bottom:1px solid #dfe4eb;border-left:1px solid #dfe4eb}
+#ftrd .swiper-viewport .swiper-button-next, #ftrd .swiper-viewport .swiper-button-prev {top:180px}
+</style>
+</head>
+<body>
+{% if text_statusgraphik == 1 %}<div class="topshop hidden-xs hidden-sm">{{ graphik }}</div>{% endif %}
+<div class="wrapper">
+<header>
+<div id="notification" class="modal fade">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+<div class="modal-cart"></div>
+</div>
+<div class="modal-body">
+<p class="text-center" style="font-size:13px"></p>
+</div>
+<div class="modal-footer">
+<div class="hidden-xs">
+<div class="pull-left"><button type="button" class="btn btn-default" data-dismiss="modal">{{ button_shopping }}</button></div>
+<div class="pull-right"><button type="button" class="btn btn-primary" data-dismiss="modal" onclick="location.href = '{{ checkout }}';">{{ text_checkout }}</button></div>
+</div>
+<div class="hidden-sm hidden-md hidden-lg">
+<button type="button" class="btn btn-default" style="margin-bottom:5px;width:100%;" data-dismiss="modal">{{ button_shopping }}</button>
+<button type="button" class="btn btn-primary" style="width:100%;margin-left: 0px;" data-dismiss="modal" onclick="location.href = '{{ checkout }}';">{{ text_checkout }}</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="row">
+<div class="col-xs-2 col-sm-2 hidden-lg hidden-md"><div class="mobilemenu"><a href="#menu"></a></div><nav id="menu">{{ mobilemenu }}</nav></div>
+<div class="col-xs-6 col-sm-4 col-md-3 col-lg-20 logob">
+<div id="logo">
+{% if logo %}
+{% if home == og_url %}
+<img src="{{ logo }}" title="{{ name }}" alt="{{ name }}" class="img-responsive" />
+{% else %}
+<a href="{{ home }}"><img src="{{ logo }}" title="{{ name }}" alt="{{ name }}" class="img-responsive" /></a>
+{% endif %}
+{% else %}
+<h2><a href="{{ home }}">{{ name }}</a></h2>
+{% endif %}
+</div>
+</div>
+<div class="hidden-xs hidden-sm col-md-6 col-lg-40">
+<ul class="cms-list">
+{% if poster_status_verhmenu1 == 1 %}<li><a href="{{ text_verhmenussil1 }}"><span style="color:{{text_ssilmenuhover}}">{{ text_verhmenu1 }}</span></a> </li>{% endif %}
+{% if poster_status_verhmenu2 == 1 %}<li><a href="{{ text_verhmenussil2 }}">{{ text_verhmenu2 }}</a> </li>{% endif %}
+{% if poster_status_verhmenu3 == 1 %}<li><a href="{{ text_verhmenussil3 }}">{{ text_verhmenu3 }}</a> </li>{% endif %}
+{% if poster_status_verhmenu4 == 1 %}<li><a href="{{ text_verhmenussil4 }}">{{ text_verhmenu4 }}</a> </li>{% endif %}
+{% if poster_status_verhmenu5 == 1 %}<li><a href="{{ text_verhmenussil5 }}">{{ text_verhmenu5 }}</a> </li>{% endif %}
+{% if poster_status_verhmenu6 == 1 %}<li><a href="{{ text_verhmenussil6 }}">{{ text_verhmenu6 }}</a> </li>{% endif %}	
+</ul>			
+</div>
+<div class="hidden-xs hidden-sm col-md-3 col-lg-40"> 
+<div class="cms-list" style="margin:15px 0 0 0;float:right">
+{{ language }}
+<div class="user-panel__item"><a class="wishlistheader" href="{{ wishlist }}"><i class="fa fa-heart"></i> <span>{{ text_wishlist }}</span></a></div>
+<div class="user-panel__item"><a class="compareheader" href="{{ compare }}"><i class="fa fa-area-chart"></i> <span>{{ text_compare }}</span></a></div>
+<div class="user-panel__item" style="padding: 0 0 0 14px"><div class="user-panel__link kabin" style="color:{{text_ssilmenu}}"><i class="fa fa-user" style="padding-right:2px"></i> {{ text_accountmega }} <i class="fa fa-angle-down" style="padding-left:2px"></i></div>
+<div class="user-panel__drop user-panel__drop--rtl" style="right:0">
+<div class="overlay">
+{% if logged %}
+<div class="overlay__item"><a class="overlay__link" href="{{ account }}">{{ text_account }}</a></div>
+<div class="overlay__item"><a class="overlay__link" href="{{ logout }}">{{ text_logout }}</a></div>
+{% else %}
+<div class="overlay__item"><a class="overlay__link" href="{{ register }}">{{ text_register }}</a></div>
+<div class="overlay__item"><a class="overlay__link" href="{{ login }}">{{ text_login }}</a></div>
+{% endif %}
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="hidden-xs hidden-sm col-md-3 col-lg-20">
+<div class="col-ver nav-container">
+<div class="oc-menu vertical-menu" id="oc-menu">
+<input type="hidden" id="menu-effect" class="menu-effect" value="none">
+<div class="oc-menu-bar navigation btn-group">
+<button class="btn dropdown-toggle">
+{{text_category}}<span class="caretpos"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+</button>
+</div>
+{{ menu }}
+</div>
+</div>
+<div class="over"></div>
+</div>
+<div class="col-xs-12 col-sm-12 col-md-5 col-lg-40">{{ search }}</div>
+<div class="col-xs-12 col-sm-12 hidden-md hidden-lg"> 
+<div class="cms-list" style="margin:15px 0 0 0;float:right">
+{{ language }}
+<div class="user-panel__item"><a class="wishlistheader" href="{{ wishlist }}"><i class="fa fa-heart"></i> <span>{{ text_wishlist }}</span></a></div>
+<div class="user-panel__item"><a class="compareheader" href="{{ compare }}"><i class="fa fa-area-chart"></i> <span>{{ text_compare }}</span></a></div>
+<div class="user-panel__item" style="padding: 0 0 0 14px"><div class="user-panel__link kabin" style="color:{{text_ssilmenu}}"><i class="fa fa-user" style="padding-right:2px"></i> {{ text_accountmega }} <i class="fa fa-angle-down" style="padding-left:2px"></i></div>
+<div class="user-panel__drop user-panel__drop--rtl" style="right:0">
+<div class="overlay">
+{% if logged %}
+<div class="overlay__item"><a class="overlay__link" href="{{ account }}">{{ text_account }}</a></div>
+<div class="overlay__item"><a class="overlay__link" href="{{ logout }}">{{ text_logout }}</a></div>
+{% else %}
+<div class="overlay__item"><a class="overlay__link" href="{{ register }}">{{ text_register }}</a></div>
+<div class="overlay__item"><a class="overlay__link" href="{{ login }}">{{ text_login }}</a></div>
+{% endif %}
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-sm-3 col-md-2 col-lg-15 phonemobi">
+<div class="ep-contact">
+<ul>
+<li class="ep-phone">{{ text_phone1 }}<br>{{ text_phone2 }}</li>
+</ul>
+</div>	  
+</div>
+<div class="hidden-xs hidden-sm hidden-md col-lg-15">
+{% if status_socseti == 1 %}
+<div class="table-cell va-m">
+{% if poster_status_viber == 1 %}<a class="social-link social-link-viber" href="{{ text_ssilvb }}" title="Viber" target="_blank"></a>{% endif %}
+{% if poster_status_telegram == 1 %}<a class="social-link social-link-telegram" href="{{ text_ssiltele }}" title="Telegram" target="_blank"></a>{% endif %}
+{% if poster_status_facebook == 1 %}<a class="social-link social-link-facebook" href="{{ text_ssilfb }}" title="Facebook" target="_blank"></a>{% endif %}
+{% if poster_status_instagram == 1 %}<a class="social-link social-link-instagram" href="{{ text_ssilin }}"  title="Instagram" target="_blank"></a>{% endif %}
+{% if poster_status_youtube == 1 %}<a class="social-link social-link-youtube" href="{{ text_ssilyt }}" title="YouTube" target="_blank"></a>{% endif %}
+{% if poster_status_twitter == 1 %}<a class="social-link social-link-twitter" href="{{ text_ssiltw }}"  title="Twitter" target="_blank"></a>{% endif %}
+{% if poster_status_odnoklassniki == 1 %}<a class="social-link social-link-ok" href="{{ text_ssilok }}"  title="Ok" target="_blank"></a>{% endif %}
+{% if poster_status_vk == 1 %}<a class="social-link social-link-vk" href="{{ text_ssilvk }}"  title="Vk" target="_blank"></a>{% endif %}
+</div>
+{% endif %}  
+</div>
+<div class="col-sm-2 col-md-2 col-lg-100 cartmobil" style="text-align:center">	
+{{ cart }}
+</div>
+</div>
+</div>	
+</header>
+<main class="ep-white">

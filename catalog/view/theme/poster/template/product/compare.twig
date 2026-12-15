@@ -1,0 +1,118 @@
+{{ header }}
+<div class="brcontainer">
+<div class="container">
+<ul class="breadcrumb">
+{% for key, breadcrumb in breadcrumbs %}
+{% if key + 1 < breadcrumbs|length %}
+<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+{% else %}
+<li>{{ breadcrumb.text }}</li>
+{% endif %}
+{% endfor %}
+</ul>
+</div> 
+</div>
+<div id="product-compare" class="container">
+  {% if success %}
+  <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+    <button type="button" class="close" data-dismiss="alert">&times;</button>
+  </div>
+  {% endif %}
+  <div class="row">{{ column_left }}
+    {% if column_left and column_right %}
+    {% set class = 'col-sm-6' %}
+    {% elseif column_left or column_right %}
+{% set class = 'col-lg-80 col-md-9 col-sm-12 col-xs-12' %}
+    {% else %}
+    {% set class = 'col-sm-12' %}
+    {% endif %}
+    <div id="content" class="{{ class }}">{{ content_top }}
+      <h1>{{ heading_title }}</h1>
+      {% if products %}
+      <table class="table compare-info">
+        <thead>
+          <tr>
+            <td colspan="{{ products|length + 1 }}"><strong>{{ text_product }}</strong></td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{ text_name }}</td>
+            {% for product in products %}
+            <td><a href="{{ product.href }}" style="color:#212121;font-weight:600">{{ product.name }}</a></td>
+            {% endfor %} </tr>
+          <tr>
+            <td>{{ text_image }}</td>
+            {% for product in products %}
+            <td class="text-center">{% if product.thumb %} <img src="{{ product.thumb }}" alt="{{ product.name }}" title="{{ product.name }}" class="img-thumbnail" /> {% endif %}</td>
+            {% endfor %} </tr>
+          <tr>
+            <td>{{ text_price }}</td>
+            {% for product in products %}
+            <td>{% if product.price %}
+              {% if not product.special %}
+             <span style="font-weight:600;font-family:'Roboto Condensed',sans-serif"> {{ product.price }}</span>
+              {% else %} <span style="font-family:'Roboto Condensed',sans-serif;color:#a5a5a5"><strike>{{ product.price }}</strike></span> <span style="font-weight:600;font-family:'Roboto Condensed',sans-serif">{{ product.special }}</span>
+              {% endif %}
+              {% endif %}</td>
+            {% endfor %} </tr>
+          <tr>
+            <td>{{ text_model }}</td>
+            {% for product in products %}
+            <td>{{ product.model }}</td>
+            {% endfor %} </tr>
+          <tr>
+            <td>{{ text_manufacturer }}</td>
+            {% for product in products %}
+            <td>{{ product.manufacturer }}</td>
+            {% endfor %} </tr>
+          <tr>
+            <td>{{ text_availability }}</td>
+            {% for product in products %}
+            <td>{{ product.availability }}</td>
+            {% endfor %} </tr>
+
+        
+          </tr>
+          </tbody>
+        
+        {% for attribute_group in attribute_groups %}
+        <thead>
+          <tr>
+            <td colspan="{{ products|length + 1 }}"><strong>{{ attribute_group.name }}</strong></td>
+          </tr>
+        </thead>
+        {% for key, attribute in attribute_group.attribute %}
+        <tbody>
+          <tr>
+            <td>{{ attribute.name }}</td>
+            {% for product in products %}
+            {% if product.attribute[key] %}
+            <td> {{ product.attribute[key] }}</td>
+            {% else %}
+            <td></td>
+            {% endif %}
+            {% endfor %}
+          </tr>
+        </tbody>
+        {% endfor %}
+        {% endfor %}
+        <tr>
+          <td></td>
+          {% for product in products %}
+          <td style="text-align:-webkit-center">
+		  <button type="button" class="btn btn-primary btn-block" style="max-width:300px" onclick="cart.add('{{ product.product_id }}', '{{ product.minimum }}');"><i class="fa fa-shopping-basket" style="padding-right:5px"></i>{{ button_cart }}</button>
+            <a href="{{ product.remove }}" class="btn btn-danger btn-block" style="max-width:300px"><i class="fa fa-times-circle" style="padding-right:5px"></i>{{ button_remove }}</a>
+			</td>
+          {% endfor %} </tr>
+      </table>
+      {% else %}
+      <p>{{ text_empty }}</p>
+      <div class="buttons">
+        <div class="pull-right"><a href="{{ continue }}" class="btn btn-default">{{ button_continue }}</a></div>
+      </div>
+      {% endif %}
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+{{ footer }} 

@@ -1,0 +1,61 @@
+{{ header }}
+<div class="brcontainer">
+<div class="container">
+<ul class="breadcrumb">
+{% for key, breadcrumb in breadcrumbs %}
+{% if key + 1 < breadcrumbs|length %}
+<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+{% else %}
+<li>{{ breadcrumb.text }}</li>
+{% endif %}
+{% endfor %}
+</ul>
+</div> 
+</div> 
+<div id="product-manufacturer" class="container">
+<div class="row">{{ column_left }}
+    {% if column_left and column_right %}
+    {% set class = 'col-sm-6' %}
+    {% elseif column_left or column_right %}
+{% set class = 'col-lg-80 col-md-9 col-sm-12 col-xs-12' %}
+    {% else %}
+    {% set class = 'col-sm-12' %}
+    {% endif %}
+<div id="content" class="{{ class }}">{{ content_top }}
+<h1>{{ heading_title }}</h1>
+{% if categories %}
+{% for category in categories %}
+<a href="index.php?route=product/manufacturer#{{ category.name }}">{{ category.name }}</a> {% endfor %}
+{% for category in categories %}
+{% if category.manufacturer %}  
+<div class="row"> 
+{% for manufacturers in category.manufacturer|batch(1) %}
+{% for manufacturer in manufacturers %}
+<div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+{% if manufacturer.logo %}
+<a class="catalog-section" href="{{ manufacturer.href }}">
+<div class="catalog-section__image"><img class="catalog-section__img" src="{{ manufacturer.logo }}" alt="{{ manufacturer.name }}" class="img-responsive" /></div>
+<div class="catalog-section__caption">{{ manufacturer.name }}</div>
+</a>
+{% else %}
+<a class="catalog-section" href="{{ manufacturer.href }}">
+<div class="catalog-section__image"><img class="catalog-section__img" src="/image/placeholder.png" alt="{{ manufacturer.name }}" class="img-responsive" /></div>
+<div class="catalog-section__caption">{{ manufacturer.name }}</div>
+</a>
+{% endif %}
+</div>
+{% endfor %}
+{% endfor %}
+</div>
+{% endif %}
+{% endfor %}
+{% else %}
+<p>{{ text_empty }}</p>
+<div class="buttons clearfix">
+<div class="pull-right"><a href="{{ continue }}" class="btn btn-primary">{{ button_continue }}</a></div>
+</div>
+{% endif %}
+{{ content_bottom }}</div>
+{{ column_right }}</div>
+</div>
+{{ footer }}

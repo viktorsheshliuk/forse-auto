@@ -1,0 +1,87 @@
+ <div class="ep-controls">
+<div class="nav-item" style="width:75px;display:inline-block">
+            <a class="nav-link waves-effect" href="#" data-toggle="modal" data-target="#myModal">
+              <span id="cart_total" class="badge2 red z-depth-1 mr-1">{{ text_items }}</span>
+              <i class="fa fa-shopping-basket"></i>
+            </a>
+          </div>
+		  
+
+
+
+	<div class="modal fade" id="myModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" style="background:#fff;border-bottom:0px solid #dfe4eb;">
+       <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+	   <div class="modal-cart" style="text-align:left">{{ text_mcart }}</div>
+      </div>
+      <div class="modal-body">
+	 <ul style="list-style:none;margin:0;padding:0"> 
+ {% if products or vouchers %}
+    <li>
+      <table class="table table-striped" style="margin-bottom:0px;">
+        {% for product in products %}
+        <tr>
+		  <td class="text-center" style="border-top:0;width:20px;vertical-align: inherit;"><button type="button" onclick="cart.remove('{{ product.cart_id }}');" title="{{ button_remove }}" class="btn-danger-nb" style="vertical-align: -webkit-baseline-middle;"><i class="fa fa-times-circle" style="font-size:16px"></i></button></td>
+        <td class="hidden-xs text-center" style="border-top:0;width:70px;vertical-align:top;"><div class="hidden-xs">{% if product.thumb %} <a href="{{ product.href }}"><img src="{{ product.thumb }}" alt="{{ product.name }}" title="{{ product.name }}" class="img-thumbnail"/></a> {% endif %}</div></td>
+          <td class="text-left" style="border-top:0;font-size:13px;vertical-align:top"><a href="{{ product.href }}" style="color:#212121">{{ product.name }}</a><br><strong>x {{ product.quantity }}</strong> {% if product.option %}
+            {% for option in product.option %} <br />
+            - <small>{{ option.name }} {{ option.value }}</small> {% endfor %}
+            {% endif %}
+            {% if product.recurring %} <br />
+            - <small>{{ text_recurring }} {{ product.recurring }}</small> {% endif %}</td>
+          <td class="text-right" style="border-top:0;font-size:13px;width:80px;vertical-align:top">{{ product.total }}</td>
+        </tr>
+        {% endfor %}
+        {% for voucher in vouchers %}
+        <tr>
+		  <td class="text-center text-danger"><button type="button" onclick="voucher.remove('{{ voucher.key }}');" title="{{ button_remove }}" class="btn-danger"><i class="fa fa-times"></i></button></td>
+          <td class="text-center"></td>
+          <td class="text-left">{{ voucher.description }}</td>
+          <td class="text-right">x&nbsp;1</td>
+          <td class="text-right">{{ voucher.amount }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </li>
+    <li>
+      <div>
+        <table class="table table-bordered" style="border:0;margin-bottom:0px;">
+          {% for total in totals %}
+          <tr>
+            <td class="text-right" style="border:0;font-size:14px">{{ total.title }}:</td>
+            <td style="font-weight:bold;border:0;width:80px;font-size:14px" class="text-right">{{ total.text }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+    </li>
+    {% else %}
+    <li>
+      <p class="text-center" style="text-transform:uppercase;font-size:12px;">{{ text_empty }}</p>
+    </li>
+    {% endif %}
+	</ul>
+      </div>
+      <div class="modal-footer" style="background:#f8f8f8;border-top:0">
+
+<div class="hidden-xs">
+<div class="pull-left"><button type="button" class="btn btn-default"  data-dismiss="modal">{{ button_shopping }}</button></div> 
+<div class="pull-right"><button type="button" class="btn btn-primary"  data-dismiss="modal" onclick="location.href = '{{ checkout }}';">{{ text_checkout }}</button></div> 
+</div>
+
+<div class="hidden-sm hidden-md hidden-lg">
+<button type="button" class="btn btn-primary"  style="margin-bottom:5px;width:100%;" data-dismiss="modal" onclick="location.href = '{{ checkout }}';">{{ text_checkout }}</button>
+<button type="button" class="btn btn-default"  style="margin-bottom:5px;width:100%;margin-left: 0px;" data-dismiss="modal">{{ button_shopping }}</button>
+</div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</div>
+

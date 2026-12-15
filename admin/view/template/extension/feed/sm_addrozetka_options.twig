@@ -1,0 +1,194 @@
+
+<div class="form-group">
+    <div class="row">
+        <label style=" text-align: right;" class="col-sm-2 control-label" for="input-parent"><span data-toggle="tooltip" title="{{ help_option }}">{{ text_option_id }}</span></label>
+
+        <div class="col-sm-4">
+            <div class="well well-sm" style="height: 150px; overflow: auto;">
+                {% for option in options %}
+                <div class="checkbox">
+                    <label>
+                    {% if option.option_id in sm_connection_category.options['option_id'] %}
+                        <input type="checkbox" name="sm_connection[{{ connection_row }}][options][option_id][]" value="{{ option.option_id }}" checked="checked" />
+                        {{ option['name'] }}
+                        {% else %}
+                        <input type="checkbox" name="sm_connection[{{ connection_row }}][options][option_id][]" value="{{ option.option_id }}" />
+                        {{ option.name }}
+                        {% endif %}
+                    </label>
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row">
+        <label style=" text-align: right;"  class="col-sm-2 control-label">{{  'Добавить опцию в параметры товара' }}</label>
+        <div class="col-sm-4">
+
+            <label class="radio-inline">
+                {%  if sm_connection_category.options['attr_def'] %}
+                <input type="radio" name="sm_connection[{{ connection_row }}][options][attr_def]" value="1" checked="checked" />
+                {{ text_yes }}
+                {% else %}
+                <input type="radio" name="sm_connection[{{ connection_row }}][options][attr_def]" value="1" />
+                {{ text_yes }}
+                {% endif %}
+            </label>
+            <label class="radio-inline">
+               {% if sm_connection_category.options['attr_def'] ==0 %}
+                <input type="radio" name="sm_connection[{{ connection_row }}][options][attr_def]" value="0" checked="checked" />
+                {{ text_no }}
+                {% else %}
+                <input type="radio" name="sm_connection[{{ connection_row }}][options][attr_def]" value="0" />
+                {{ text_no }}
+                {% endif %}
+            </label>
+        </div>
+    </div>
+
+
+
+
+</div>
+
+<fieldset>
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="form-group">
+                <div class="panel-heading">
+                    <h4>Генерация названия товара </h4>
+                </div>
+
+                <div class="col-sm-10">
+                    <label class="col-sm-6 control-label"><span data-toggle="tooltip" title="{{ help_product_val }}">{{  'Формировать название с поля Имя товара' }}</span></label>
+                    <label class="radio-inline">
+                        {% if sm_connection_category.options['option_product_name'] %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][option_product_name]" value="1" checked="checked" />
+                        {{ text_yes }}
+                        {% else %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][option_product_name]" value="1" />
+                        {{ text_yes }}
+                        {% endif %}
+                    </label>
+                    <label class="radio-inline">
+                        {% if sm_connection_category.options['option_product_name'] == 0 %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][option_product_name]" value="0" checked="checked" />
+                        {{ text_no }}
+                        {% else %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][option_product_name]" value="0" />
+                        {{ text_no }}
+                        {% endif %}
+                    </label>
+                </div>
+                <div class="col-sm-10">
+                    <label class="col-sm-6 control-label">{{  'Заменять символ "-" на "_" ' }}</label>
+                    <label class="radio-inline">
+                        {% if sm_connection_category.options['def_name'] %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][def_name]" value="1" checked="checked" />
+                        {{ text_yes }}
+                        {% else %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][def_name]" value="1" />
+                        {{ text_yes }}
+                        {% endif %}
+                    </label>
+                    <label class="radio-inline">
+                        {% if  sm_connection_category.options['def_name'] ==0 %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][def_name]" value="0" checked="checked" />
+                        {{ text_no }}
+                        {% else %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][def_name]" value="0" />
+                        {{ text_no }}
+                        {% endif %}
+                    </label>
+                </div>
+                <div class="col-sm-12">
+                    <label class="col-sm-12 control-label"><span data-toggle="tooltip" title="{{ help_description_name }}">{{  'Шаблон названия товара для файла' }}</span></label>
+                    <p>Можно использовать переменные:<br> {type} - значение атрибуто который настроен как тип товара <br>,{name} - название товара,<br> {option} - значение опции в разрезе которой формируется товар,<br> {manufacturer} - название производителя,<br> {sku} - поле sku или артикул,<br>  {model} - иодель товара <br>,{attr_XXX} - значение определенного атрибута на товаре где ХХХ - это ID этого самого атрибута <br></p>
+
+                    <input class="col-sm-12"  name="sm_connection[{{ connection_row }}][options][description_name]" value="{% if sm_connection_category.options['description_name'] %}{{sm_connection_category.options['description_name']|trim}}{% endif %}">
+                </div>
+
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div  class="form-group">
+                <div style="border-left: 1px solid #e2e2e2; text-align:center;" class="panel-heading">
+                    <h4 >Другие настройки </h4>
+                </div>
+                <div class="col-sm-10">
+                    <label class="col-sm-6 control-label"><span data-toggle="tooltip" title="{{ help_markup }}">{{  'Наценка на товар в процентах ' }}</span></label>
+                    <input style="margin: 5px;" name="sm_connection[{{ connection_row }}][options][markup]"; value="{% if sm_connection_category.options['markup'] %} {{ sm_connection_category.options['markup'] }} {% endif %}">
+                </div>
+                <div class="col-sm-10">
+                    <label class="col-sm-6 control-label">{{  'Добавлять наценку только на товары с акционной стоимостью' }}</label>
+                    <label class="radio-inline">
+                        {% if  sm_connection_category.options['add_markup_action'] %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][add_markup_action]" value="1" checked="checked" />
+                        {{ text_yes }}
+                        {% else %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][add_markup_action]" value="1" />
+                        {{ text_yes }}
+                        {% endif %}
+                    </label>
+                    <label class="radio-inline">
+                        {% if  sm_connection_category.options['add_markup_action'] == 0 %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][add_markup_action]" value="0" checked="checked" />
+                        {{ text_no }}
+                        {% else %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][add_markup_action]" value="0" />
+                        {{ text_no }}
+                        {% endif %}
+                    </label>
+                </div>
+
+                <div class="col-sm-10">
+                    <label class="col-sm-6 control-label">{{  'Пропускать товары с остатком меньше или равно 0' }}</label>
+                    <label class="radio-inline">
+                        {% if  sm_connection_category.options['get_product_quantity'] %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][get_product_quantity]" value="1" checked="checked" />
+                        {{ text_yes }}
+                        {% else %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][get_product_quantity]" value="1" />
+                        {{ text_yes }}
+                        {% endif %}
+                    </label>
+                    <label class="radio-inline">
+                        {% if  sm_connection_category.options['get_product_quantity'] == 0 %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][get_product_quantity]" value="0" checked="checked" />
+                        {{ text_no }}
+                        {% else %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][get_product_quantity]" value="0" />
+                        {{ text_no }}
+                        {% endif %}
+                    </label>
+                </div>
+                <div class="col-sm-10">
+                    <label class="col-sm-6 control-label">{{  'Выгружать акционную стоимость' }}</label>
+                    <label class="radio-inline">
+                        {% if  sm_connection_category.options['get_price_spesial'] %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][get_price_spesial]" value="1" checked="checked" />
+                        {{ text_yes }}
+                        {% else %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][get_price_spesial]" value="1" />
+                        {{ text_yes }}
+                        {% endif %}
+                    </label>
+                    <label class="radio-inline">
+                        {% if  sm_connection_category.options['get_price_spesial'] == 0 %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][get_price_spesial]" value="0" checked="checked" />
+                        {{ text_no }}
+                        {% else %}
+                        <input type="radio" name="sm_connection[{{ connection_row }}][options][get_price_spesial]" value="0" />
+                        {{ text_no }}
+                        {% endif %}
+                    </label>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+</fieldset>

@@ -1,0 +1,173 @@
+{{ header }}
+<div class="brcontainer">
+<div class="container">
+<ul class="breadcrumb">
+{% for key, breadcrumb in breadcrumbs %}
+{% if key + 1 < breadcrumbs|length %}
+<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+{% else %}
+<li>{{ breadcrumb.text }}</li>
+{% endif %}
+{% endfor %}
+</ul>
+</div> 
+</div> 
+<div id="information-contact" class="container">
+<div class="row">{{ column_left }}
+{% if column_left and column_right %}
+{% set class = 'col-sm-17' %}
+{% elseif column_left or column_right %}
+{% set class = 'col-lg-16 col-md-9 col-sm-12 col-xs-12' %}
+{% else %}
+{% set class = 'col-sm-12' %}
+{% endif %}
+<div id="content" class="{{ class }}">{{ content_top }}
+<h1>{{ heading_title }}</h1>
+
+<div class="row">
+<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+<div class="row">
+<div class="col-sm-12">
+<legend>{{ store }}</legend>
+<address>
+{{ poster_adress }}
+</address>
+</div>
+<div class="col-sm-12"><legend>{{ text_telephone }}</legend>
+{{ text_phone1 }}
+{% if text_phone2 %}
+<br />{{ text_phone2 }}
+{% endif %}
+<br />
+</div>
+<div class="col-sm-12"><legend><br />E-mail</legend>
+fors.autokiev@gmail.com
+<br />
+</div>
+<div class="col-sm-12"><legend><br />График работы</legend>
+Пн-Пт: 9:00-18:00, Сб: 10:00-17:00, Вс: выходной
+<br />
+</div>
+<div class="col-sm-12">
+{% if text_statusgraphik == 1 %}
+<br />
+<legend>{{ text_open }}</legend>
+{{ graphik |nl2br }}<br />
+<br />
+{% endif %}
+{% if geocode %}
+<div class="row"><div class="col-sm-12" style="margin-top:15px"> <a href="https://maps.google.com/maps?q={{ geocode|url_encode }}&hl={{ geocode_hl }}&t=m&z=15" target="_blank" class="btn btn-info"><i class="fa fa-map-marker"></i> {{ button_map }}</a></div></div>
+{% endif %}
+{% if image %}
+<div class="row"><div class="col-sm-12" style="margin-top:15px"><img src="{{ image }}" alt="{{ store }}" title="{{ store }}" class="img-thumbnail" /></div></div>
+{% endif %}
+</div>
+</div>
+{% if locations %}
+<h3>{{ text_store }}</h3>
+<div class="panel-group" id="accordion">
+{% for location in locations %}
+<div class="panel panel-default">
+<div class="panel-heading">
+<h4 class="panel-title"><a href="#collapse-location{{ location.location_id }}" class="accordion-toggle" data-toggle="collapse" data-parent="#accordion">{{ location.name }} <i class="fa fa-caret-down"></i></a></h4>
+</div>
+<div class="panel-collapse collapse" id="collapse-location{{ location.location_id }}">
+<div class="panel-body">
+<div class="row">
+{% if location.image %}
+<div class="col-sm-3"><img src="{{ location.image }}" alt="{{ location.name }}" title="{{ location.name }}" class="img-thumbnail" /></div>
+{% endif %}
+<div class="col-sm-3"><strong>{{ location.name }}</strong><br />
+<address>
+{{ location.address }}
+</address>
+{% if location.geocode %}
+<a href="https://maps.google.com/maps?q={{ location.geocode|url_encode }}&hl={{ geocode_hl }}&t=m&z=15" target="_blank" class="btn btn-info"><i class="fa fa-map-marker"></i> {{ button_map }}</a>
+{% endif %}
+</div>
+<div class="col-sm-3"> <strong>{{ text_telephone }}</strong><br>
+{{ location.telephone }}<br />
+<br />
+{% if location.fax %}
+<strong>{{ text_fax }}</strong><br>
+{{ location.fax }}
+{% endif %}
+</div>
+<div class="col-sm-3">
+{% if location.open %}
+<strong>{{ text_open }}</strong><br />
+{{ location.open }}<br />
+<br />
+{% endif %}
+{% if location.comment %}
+<strong>{{ text_comment }}</strong><br />
+{{ location.comment }}
+{% endif %}
+</div>
+</div>
+</div>
+</div>
+</div>
+{% endfor %}
+</div>
+{% endif %}
+</div>
+<div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">  
+<form action="{{ action }}" method="post" enctype="multipart/form-data" class="form-horizontal">
+<fieldset>
+<legend>{{ text_contact }}</legend>
+<div class="form-group required">
+<div class="col-sm-12">
+<input type="text" name="name" value="{{ name }}" placeholder="{{ entry_name }}" id="input-name" class="form-control" />
+{% if error_name %}
+<div class="text-danger">{{ error_name }}</div>
+{% endif %}
+</div>
+</div>
+<div class="form-group required">
+<div class="col-sm-12">
+<input type="text" name="email" value="{{ email }}" placeholder="{{ entry_email }}" id="input-email" class="form-control" />
+{% if error_email %}
+<div class="text-danger">{{ error_email }}</div>
+{% endif %}
+</div>
+</div>
+<div class="form-group required">
+<div class="col-sm-12">
+<textarea name="enquiry" rows="10" id="input-enquiry" placeholder="{{ entry_enquiry }}" class="form-control">{{ enquiry }}</textarea>
+{% if error_enquiry %}
+<div class="text-danger">{{ error_enquiry }}</div>
+{% endif %}
+</div>
+</div>
+{{ captcha }}
+</fieldset>
+{% if text_agree %}
+<div class="buttons" style="text-align:right">
+<div class="pull-right" style="text-align:left">{{ text_agree }}
+{% if agree %}
+<input type="checkbox" name="agree" value="1" checked="checked" style="margin-left:5px"/>
+{% else %}
+<input type="checkbox" name="agree" value="1" style="margin-left:5px"/>
+{% endif %}
+&nbsp;
+<input type="submit" value="{{ button_submit }}" class="btn btn-primary" style="margin-top:5px"/>
+</div>
+</div>
+{% else %}
+<div class="buttons" style="text-align: right;">
+<div class="pull-right">
+<input class="btn btn-primary" type="submit" value="{{ button_submit }}" />
+</div>
+</div>
+{% endif %}
+</form>
+</div>  
+    
+</div>
+
+
+{{ content_bottom }}</div>
+{{ column_right }}</div>
+</div>
+{{ footer }}

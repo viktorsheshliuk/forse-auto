@@ -1,0 +1,68 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="submit" form="form-module" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+        <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+      <ul class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+        <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_edit }}</h3>
+      </div>
+      <div class="panel-body">
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-module" class="form-horizontal">
+<div class="form-group">
+<label class="col-sm-3 control-label">Статус модуля</label>
+<div class="col-sm-9 control-label2">
+<div class="btn-group" data-toggle="buttons" id="input-status">
+<label class="btn btn-default {% if not module_postercategory_status %} active {% endif %}">
+<input type="radio" name="module_postercategory_status" value="0" {% if not module_postercategory_status %} checked {% endif %}>
+<span class="on-off">Выкл.</span>
+</label>
+<label class="btn btn-default {% if module_postercategory_status %} active {% endif %}">
+<input type="radio" name="module_postercategory_status" value="1" {% if module_postercategory_status %} checked {% endif %}>
+<span class="on-off">Вкл.</span>
+</label>
+</div>
+</div>
+</div>
+<hr>
+
+<div class="form-group">
+<label class="col-sm-3 control-label">Отображение</label>
+<div class="col-sm-9 control-label2">
+<div class="btn-group" data-toggle="buttons" id="input-otobr">
+<label class="btn btn-default {% if not module_postercategory_otobr %} active {% endif %}">
+<input type="radio" name="module_postercategory_otobr" value="0" {% if not module_postercategory_otobr %} checked {% endif %}>
+<span class="on-off">Список</span>
+</label>
+<label class="btn btn-default {% if module_postercategory_otobr %} active {% endif %}">
+<input type="radio" name="module_postercategory_otobr" value="1" {% if module_postercategory_otobr %} checked {% endif %}>
+<span class="on-off">Слайдер</span>
+</label>
+</div>
+</div>
+</div>
+<hr>
+        </form>
+	
+		
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}

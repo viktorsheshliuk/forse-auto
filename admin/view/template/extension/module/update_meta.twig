@@ -1,0 +1,248 @@
+{{ header }} {{ column_left }}
+    <div id="content">
+        <div class="page-header">
+            <div class="container-fluid">
+                <div class="pull-right">
+					<button id="dubli_url" class="btn btn-warning" title="Добавить префикс к URL с одинаковыми названиями (Категории, товары, статьи)" data-toggle="tooltip">{{ text_dubli }}</button>
+					<button id="update_url" class="btn btn-primary" title="Записать отсутствующие ЧПУ (Категории, товары)" data-toggle="tooltip">{{ text_url }}</button>
+                    <button id="update_meta" class="btn btn-danger">{{ text_run_update }}</button>
+                    <button id="reset_meta" class="btn btn-success">{{ text_reset_update }}</button>
+                    <button type="submit" form="form-information" data-toggle="tooltip"
+                            title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i>
+                    </button>
+                    <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}"
+                       class="btn btn-default"><i class="fa fa-reply"></i></a></div>
+                <h1>{{ heading_title }}</h1>
+                <ul class="breadcrumb">
+                   {% for breadcrumb in breadcrumbs %}
+                        <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        <div class="container-fluid">
+            {% if error_warning %}
+                <div class="alert alert-danger"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                </div>
+            {% endif %}
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_edit }}</h3>
+                </div>
+                <div class="panel-body">
+                    <form id="form-meta" action="{{ action }}" method="post" enctype="multipart/form-data">
+                        <pre><b>{n}</b> - {{ text_title }}, <b>{p}</b> - {{ text_price }}(только для товаров), <b>{m}</b> - {{ text_manufacturer }}(только для товаров), <b>{md}</b> - {{ text_model }} <b>Пример: Текст {n} текст, текст {m} текст, текст {md}</b></pre>
+                        <div class="col-sm-6">
+                            <div class="text-center"><h4>{{ text_meta_product }}</h4></div>
+                            <div class="form-group">
+                                <label for="meta-meta_h1-product">{{ text_meta_h1 }}</label>
+                                <input type="text" name="module_update_meta[meta-meta_h1-product]"
+                                       value="{{ meta_h1_product }}" id="meta-meta_h1-product" placeholder=""
+                                       class="form-control"/>
+                            </div>
+                            <div class="form-group">
+                                <label for="meta-meta_title-product">{{ text_meta_title }}</label>
+                                <input type="text" name="module_update_meta[meta-meta_title-product]"
+                                       value="{{ meta_title_product }}" id="meta-meta_title-product"
+                                       placeholder="" class="form-control"/>
+                            </div>
+                            <div class="form-group">
+                                <label for="meta-meta_keyword-product">{{ text_meta_keyword }}</label>
+                                <input type="text" name="module_update_meta[meta-meta_keyword-product]"
+                                       value="{{ meta_keyword_product }}" id="meta-meta_keyword-product"
+                                       placeholder="" class="form-control"/>
+                            </div>
+                            <div class="form-group">
+                                <label for="meta-meta_keyword-product">{{ text_meta_description }}</label>
+                                <textarea class="form-control" name="module_update_meta[meta-meta_description-product]"
+                                          id="meta-meta_description-product">{{ meta_description_product }}</textarea>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-center"><h4>{{ text_meta_category }}</h4></div>
+                            <div class="form-group">
+                                <label for="meta-meta_h1-category">{{ text_meta_h1 }}</label>
+                                <input type="text" name="module_update_meta[meta-meta_h1-category]" value="{{ meta_h1_category }}"
+                                       id="meta-meta_h1-category" class="form-control"/>
+                            </div>
+                            <div class="form-group">
+                                <label for="meta-meta_title-category">{{ text_meta_title }}</label>
+                                <input type="text" name="module_update_meta[meta-meta_title-category]" value="{{ meta_title_category }}"
+                                       id="meta-meta_title-category" placeholder="" class="form-control"/>
+                            </div>
+                            <div class="form-group">
+                                <label for="meta-meta_keyword-category">{{ text_meta_keyword }}</label>
+                                <input type="text" name="module_update_meta[meta-meta_keyword-category]" value="{{ meta_keyword_category }}"
+                                       id="meta-meta_keyword-category" placeholder="" class="form-control"/>
+                            </div>
+                            <div class="form-group">
+                                <label for="meta-meta_description-category">{{ text_meta_description }}</label>
+                                <textarea class="form-control" name="module_update_meta[meta-meta_description-category]"
+                                          id="meta-meta_description-category">{{ meta_description_category }}</textarea>
+                            </div>
+                        </div>
+						<div class="col-sm-6">
+							<div class="form-group">
+								<label class="col-sm-6 control-label" for="chpucat">{{ text_chpucat }}</label>
+								<div class="col-sm-6 input-group">
+								  <input class="chbk" type="checkbox" name="module_update_meta_chpucat" id="chpucat" value="{{ update_meta_chpucat }}" {% if update_meta_chpucat %} checked='checked' {% endif %}/>
+								</div>
+							  </div>
+						</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="message-modal" tabindex="-1" role="dialog" aria-labelledby="message-modal"
+         aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content block_result_settings">
+                <div class="modal-header">
+                    <h4 class="modal-title text-center" id="title_message"></h4>
+                </div>
+                <div class="modal-body">
+                    <div id="result_message"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        $('#update_meta').on('click', function (e) {
+
+            var formData = new FormData($('#form-meta')[0]);
+
+            if (confirm("{{ text_run_update }}")) {
+
+                $.ajax({
+                    url: '{{ run }}',
+                    type: 'post',
+                    cache: false,
+                    processData: false,
+                    contentType: false,
+                    data: formData,
+                    success: function (json) {
+                        console.log(json);
+                        if (json['success']) {
+                            $('#message-modal').modal('toggle');
+
+                            $('#result_message').html('<div class="alert alert-success"><i class="fa fa-exclamation-circle"></i> ' + json['success'] + '</div>');
+                            $('#title_message').html('{{ text_success_all }}');
+                        }
+
+                        if (json['error']) {
+                            //$('#message-modal').modal('toggle');
+                            //
+                            //$('#result_message').html('<div class="alert alert-danger"><i class="fa fa-exclamation-circle"></i> ' + json['error'] + '</div>');
+                            //$('#title_message').html('<?php //print $text_error }}//');
+                        }
+
+                    },
+                    error: function (xhr, ajaxOptions, thrownError) {
+                        alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+                    }
+                });
+            }
+        });
+		$('#update_url').on('click', function (e) {
+			
+            if (confirm("{{ text_url }}")) {
+
+                $.ajax({
+                    url: '{{ seo_url }}',
+                    type: 'post',
+                    dataType: 'json',
+					data: { chpucat : $('input[name=\'module_update_meta_chpucat\']').val()},
+                    cache: false,
+                    success: function (json) {
+                        console.log(json);
+                        if (json['success']) {
+                            $('#message-modal').modal('toggle');
+
+                            $('#result_message').html('<div class="alert alert-success"><i class="fa fa-exclamation-circle"></i> ' + json['success'] + '</div>');
+                            $('#title_message').html('{{ text_success_all }}');
+                        }
+
+                        if (json['error']) {
+                            //$('#message-modal').modal('toggle');
+                            //
+                            //$('#result_message').html('<div class="alert alert-danger"><i class="fa fa-exclamation-circle"></i> ' + json['error'] + '</div>');
+                            //$('#title_message').html('<?php //print $text_error }}//');
+                        }
+
+                    },
+                    error: function (xhr, ajaxOptions, thrownError) {
+                        alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+                    }
+                });
+            }
+        });
+		$('#dubli_url').on('click', function (e) {
+			
+            if (confirm("{{ text_dubli }}")) {
+
+                $.ajax({
+                    url: '{{ seo_url_dubli }}',
+                    type: 'post',
+                    cache: false,
+                    processData: false,
+                    contentType: false,
+                    success: function (json) {
+                        console.log(json);
+                        if (json['success']) {
+                            $('#message-modal').modal('toggle');
+
+                            $('#result_message').html('<div class="alert alert-success"><i class="fa fa-exclamation-circle"></i> ' + json['success'] + '</div>');
+                            $('#title_message').html('{{ text_success_all }}');
+                        }
+
+                        if (json['error']) {
+                            //$('#message-modal').modal('toggle');
+                            //
+                            //$('#result_message').html('<div class="alert alert-danger"><i class="fa fa-exclamation-circle"></i> ' + json['error'] + '</div>');
+                            //$('#title_message').html('<?php //print $text_error }}//');
+                        }
+
+                    },
+                    error: function (xhr, ajaxOptions, thrownError) {
+                        alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+                    }
+                });
+            }
+        });
+        $('#reset_meta').on('click', function (e) {
+
+            if (confirm("{{ text_run_update }}")) {
+
+                $.ajax({
+                    url: '{{ reset }}',
+                    success: function (json) {
+                        console.log(json);
+                        if (json['success']) {
+                            $('#message-modal').modal('toggle');
+
+                            $('#result_message').html('<div class="alert alert-success"><i class="fa fa-exclamation-circle"></i> ' + json['success'] + '</div>');
+                            $('#title_message').html('{{ text_success_all }}');
+                        }
+                    },
+                    error: function (xhr, ajaxOptions, thrownError) {
+                        alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+                    }
+                });
+            }
+        });
+		$('.chbk').change(function () {
+			var in_val = $(this);
+			if (in_val.is(':checked')){
+				var input = '1';
+				in_val.attr('value',input);
+			} else {
+				var input = '0';
+				in_val.attr('value',input);
+			}
+
+
+		});
+    </script>
+{{ footer }}

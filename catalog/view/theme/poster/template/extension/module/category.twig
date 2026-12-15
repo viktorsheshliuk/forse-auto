@@ -1,0 +1,38 @@
+{% if (home_url == '/' or home_url == '/index.php?route=common/home') %}
+{% if categories %}
+
+<ul class="dropdown-menu" role="menu" style="display:block;position:sticky;width:100%;margin-top:-11px;z-index:99;border-top:0">
+{% for category in categories %}
+    {% if category.children %}
+	
+  <li class="dropdown-submenu"><a tabindex="-1" href="{{ category.href }}"> <span>{{ category.name }}</span></a>
+    <ul class="dropdown-menu">
+	 {% for child_2 in category.children %}
+                {% if child_2.children %}
+				
+     
+      <li class="dropdown-submenu"><a href="{{ child_2.href }}">{{ child_2.name }}</a>
+        <ul class="dropdown-menu">
+		{% for child_3 in child_2.children %}
+        	<li><a href="{{ child_3.href }}">{{ child_3.name }}</a></li>
+			 {% endfor %}
+        </ul>
+      </li>
+      
+	   {% else %} 
+	  <li><a href="{{ child_2.href }}">{{ child_2.name }}</a></li>
+	         {% endif %}
+                {% endfor %} 
+    </ul>
+  </li>
+  
+    {% else %}
+  
+   <li><a href="{{ category.href }}">{{ category.name }}</a></li>
+   
+      {% endif %}
+    {% endfor %}
+</ul>
+
+{% endif %} 
+{% endif %}

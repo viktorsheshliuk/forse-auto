@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<modification>
+    <name>SM Rozetka Ver 5.3</name>
+    <code>sm_rozetka</code>
+    <author>Sergii9988 (sitemix.com.ua)</author>
+    <!-- ALTER TABLE `oc_product` ADD `smrozetka_status` INT(1) NOT NULL AFTER `status`, ADD `sm_rozetka_block` TEXT NOT NULL AFTER `smrozetka_status`; -->
+    <file path="admin/view/template/catalog/product_form.twig">
+        <operation>
+            <search><![CDATA[<li><a href="#tab-design" data-toggle="tab">{{ tab_design }}</a></li>]]></search>
+            <add position="after"><![CDATA[
+			<li><a href="#tab-rozetka" data-toggle="tab">{{ tab_rozetka }}</a></li>
+				]]></add>
+        </operation>
+        <operation>
+            <search><![CDATA[</form>]]></search>
+            <add position="before" offset="1"><![CDATA[
+			<div class="tab-pane" id="tab-rozetka">
+			 <div class="form-group">
+                <label class="col-sm-2 control-label" for="rozetka-input-status">{{ entry_status }}</label>
+                <div class="col-sm-10">
+                  <select name="smrozetka_status" id="rozetka-input-status" class="form-control">
+                     {% if smrozetka_status %}
+
+                        <option value="0">{{ text_enabled }}</option>
+                        <option value="1" selected="selected">{{ text_disabled }}</option>
+                    {% else %}
+
+                        <option value="0" selected="selected">{{ text_enabled }}</option>
+                        <option value="1">{{ text_disabled }}</option>
+
+                   {% endif %}
+                  </select>
+                </div>
+              </div>
+              <div class="table-responsive">
+              <h3>Дополнительные поля для</h3>
+                <table id="rozetka-block" class="table table-striped table-bordered table-hover">
+                  <thead>
+                    <tr>
+                      <td class="text-left">{{ entry_start_block }}</td>
+                      <td class="text-right">{{ entry_value_block }}</td>
+
+                      <td></td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                   {% set block_row = 0 %}
+                    {% if sm_rozetka_blocks %}
+                        {% for sm_rozetka_block in sm_rozetka_blocks  %}
+                        <tr id="rozetka-block-row{{ block_row }}">
+                          <td class="text-left">
+                          <input type="text" list="rozteg" name="sm_rozetka_block[{{ block_row }}][start]" value="{{ sm_rozetka_block.start }}" placeholder="{{ entry_start_block }}" class="form-control" />
+                             <datalist id="rozteg">
+                               <option>store</option>
+                               <option>pickup</option>
+                               <option>delivery</option>
+                              </datalist>
+
+                          </td>
+                          <td class="text-right"><input list="rozteg1" type="text" name="sm_rozetka_block[{{ block_row }}][value]" value="{{ sm_rozetka_block.value }}" placeholder="{{ entry_value_block }}" class="form-control" />
+                           <datalist id="rozteg1">
+                               <option>true</option>
+                               <option>false</option>
+                              </datalist>
+                          </td>
+                          <td class="text-left"><button type="button" onclick="$('#rozetka-block-row{{ block_row }}').remove();" data-toggle="tooltip" title="{{ button_remove }}" class="btn btn-danger"><i class="fa fa-minus-circle"></i></button></td>
+                        </tr>
+                       {% set block_row = block_row +1 %}
+
+                    {% endfor %}
+                     {% endif %}
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td colspan="2"></td>
+                      <td class="text-left"><button type="button" onclick="addRozetkaBlock();" data-toggle="tooltip" title="{{ button_block_add }}" class="btn btn-primary"><i class="fa fa-plus-circle"></i></button></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+
+ <script type="text/javascript"><!--
+var block_row = {{ block_row }};
+
+function addRozetkaBlock() {
+	html  = '<tr id="rozetka-block-row' + block_row + '">';
+	html += '  <td class="text-left">';
+	html += '   <input type="text" list="rozteg" name="sm_rozetka_block[' + block_row + '][start]" value="" placeholder="{{ entry_start_block }}" class="form-control" />';
+	html += '      <datalist id="rozteg">';
+    html += '        <option>store</option>';
+    html += '        <option>pickup</option>';
+    html += '        <option>delivery</option>';
+    html += '      </datalist>';
+	html += '  </td>';
+	html += '  <td class="text-right"><input list="rozteg1" type="text" name="sm_rozetka_block[' + block_row + '][value]" value="" placeholder="{{ entry_value_block }}" class="form-control" />';
+	html += '      <datalist id="rozteg1">';
+    html += '        <option>true</option>';
+    html += '        <option>false</option>';
+    html += '      </datalist>';
+	html += '  </td>';
+	html += '  <td class="text-left"><button type="button" onclick="$(\'#rozetka-block-row' + block_row  + '\').remove();" data-toggle="tooltip" title="{{ button_remove }}" class="btn btn-danger"><i class="fa fa-minus-circle"></i></button></td>';
+	html += '</tr>';
+
+	$('#rozetka-block tbody').append(html);
+
+	block_row++;
+}
+//--></script>
+				]]></add>
+        </operation>
+    </file>
+    <file path="admin/controller/catalog/product.php">
+
+
+        <operation>
+            <search><![CDATA[if (isset($this->request->post['model'])) {]]></search>
+            <add position="before"><![CDATA[
+			if (isset($this->request->post['smrozetka_status'])) {
+			    $data['smrozetka_status'] = $this->request->post['smrozetka_status'];
+		    } elseif (!empty($product_info)) {
+			    $data['smrozetka_status'] = $product_info['smrozetka_status'];
+		    } else {
+			    $data['smrozetka_status'] = 0;
+		    }
+
+
+		    if (isset($this->request->post['sm_rozetka_block'])) {
+			    $data['sm_rozetka_block'] = $this->request->post['sm_rozetka_block'];
+		    } elseif (!empty($product_info)) {
+
+		     $sm_rozetka_block = json_decode($product_info['sm_rozetka_block'],true);
+
+			    $data['sm_rozetka_blocks'] = $sm_rozetka_block;
+		    } else {
+			    $data['sm_rozetka_blocks'] = false;
+		    }
+				]]></add>
+        </operation>
+
+    </file>
+    <file path="admin/language/ru-ru/ru-ru.php">
+        <operation>
+            <search><![CDATA[$_['tab_design']]]></search>
+            <add position="before"><![CDATA[
+			$_['tab_rozetka']                    = 'Rozetka XML';
+			$_['entry_status_rozetka']           = 'Выгрухать';
+			$_['entry_start_block']              = 'Введите/выберите название блока';
+			$_['entry_value_block']              = 'Введите значение блока';
+			$_['entry_end_block']                = 'Введите окончание блока';
+			$_['button_block_add']               = 'Добавить блок';
+				]]></add>
+        </operation>
+    </file>
+    <file path="admin/model/catalog/product.php">
+        <operation>
+            <search><![CDATA[if (isset($data['image'])) {]]></search>
+            <add position="before"><![CDATA[
+			if (isset($data['smrozetka_status'])) {
+			$this->db->query("UPDATE " . DB_PREFIX . "product SET smrozetka_status = '" . (int)($data['smrozetka_status']) . "' WHERE product_id = '" . (int)$product_id . "'");
+	    	}
+	    	if (isset($data['sm_rozetka_block'])) {
+	    	$sm_rozetka_block = json_encode($data['sm_rozetka_block']);
+			$this->db->query("UPDATE " . DB_PREFIX . "product SET sm_rozetka_block = '" .  $this->db->escape($sm_rozetka_block). "' WHERE product_id = '" . (int)$product_id . "'");
+	    	} else {
+	    	$this->db->query("UPDATE " . DB_PREFIX . "product SET sm_rozetka_block = '' WHERE product_id = '" . (int)$product_id . "'");
+
+	    	}
+				]]></add>
+        </operation>
+    </file>
+
+</modification>

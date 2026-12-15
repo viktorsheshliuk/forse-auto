@@ -1,0 +1,8 @@
+<div id="mobil_mini"><i class="fa fa-filter"></i><i class="fa fa-times"></i></div>
+<script>
+    $('#mobil_mini').on('click', function() {
+        if($(this).hasClass('open_fv')) {$(this).removeClass('open_fv');} else {$(this).addClass('open_fv');}
+        if($('#column-left, #column-right').hasClass('hidden-xs')) {$('#column-left, #column-right').removeClass('hidden-xs');}
+        $('#column-left, #column-right').toggle();
+    });
+</script>

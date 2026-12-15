@@ -1,0 +1,26 @@
+<div class="hidden-xs hidden-sm">
+<h2><span class="line"><span>{{ popular_brand }}</span></span></h2>
+<div class="swiper-viewport" style="background:#fff;border:1px solid #dfe4eb;margin:40px 0 10px;box-shadow: 0 0px 0px rgba(0,0,0,0);">
+<div id="carousel{{ module }}" class="swiper-container" style="margin-left:37px;margin-right:37px;">
+<div class="swiper-wrapper">{% for banner in banners %}
+<div class="swiper-slide text-center" style="border-left: 1px solid #dfe4eb;">{% if banner.link %}<a href="{{ banner.link }}"><img src="{{ banner.image }}" alt="{{ banner.title }}" class="img-responsive sresp"></a>{% else %}<img src="{{ banner.image }}" alt="{{ banner.title }}" class="img-responsive brandimg sresp" />{% endif %}</div>
+{% endfor %}</div>
+</div>
+<div class="swiper-pager">
+<div class="button-next-white"><i class="fa fa-angle-right"></i></div>
+<div class="button-prev-white"><i class="fa fa-angle-left"></i></div>
+</div>
+</div>
+<script><!--
+$('#carousel{{ module }}').swiper({
+mode: 'horizontal',
+slidesPerView: 6,
+pagination: '.carousel{{ module }}',
+paginationClickable: true,
+nextButton: '.button-next-white',
+prevButton: '.button-prev-white',
+autoplay: 0,
+loop: true
+});
+--></script>
+</div>

@@ -1,0 +1,74 @@
+</main>
+<footer>
+<div class="container">
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3 col-lg-3">
+<div class="magpodval">{{ text_nazvmag }}</div>
+<p>{{ text_copyright }}</p>
+<div class="payfooter">
+{% if poster_status_privat == 1 %}<div class="payment"><img src="image/payment/privat.png" alt="Privat24"></div>{% endif %}
+{% if poster_status_mastercard == 1 %}<div class="payment"><img src="image/payment/mastercard.png" alt="Mastercard"></div>{% endif %}
+{% if poster_status_maestro == 1 %}<div class="payment"><img src="image/payment/maestro.png" alt="Maestro"></div>{% endif %}
+{% if poster_status_liqpay == 1 %}<div class="payment"><img src="image/payment/liqpay.png" alt="Liqpay"></div>{% endif %}
+{% if poster_status_visa == 1 %}<div class="payment"><img src="image/payment/visa.png" alt="Visa"></div>{% endif %}
+{% if poster_status_paypal == 1 %}<div class="payment"><img src="image/payment/paypal.png" alt="PayPal"></div>{% endif %}
+{% if poster_status_sber == 1 %}<div class="payment"><img src="image/payment/sber.png" alt="Sberbank"></div>{% endif %}
+{% if poster_status_inter == 1 %}<div class="payment"><img src="image/payment/inter.png" alt="Interkassa"></div>{% endif %}
+{% if poster_status_qiwi == 1 %}<div class="payment"><img src="image/payment/qiwi.png" alt="Qiwi"></div>{% endif %}
+{% if poster_status_robo == 1 %}<div class="payment"><img src="image/payment/robo.png" alt="Robokassa"></div>{% endif %}
+{% if poster_status_skrill == 1 %}<div class="payment"><img src="image/payment/skrill.png" alt="Skrill"></div>{% endif %}
+{% if poster_status_webmoney == 1 %}<div class="payment"><img src="image/payment/webmoney.png" alt="Webmoney"></div>{% endif %}
+{% if poster_status_yandex == 1 %}<div class="payment"><img src="image/payment/yandex.png" alt="Yandex"></div>{% endif %}
+</div>
+</div>
+{% if informations %}
+<div class="col-xs-12 col-sm-4 col-md-3 col-lg-3 widget">
+<h5>{{ text_information }}</h5>
+<ul class="pages">
+{% for information in informations %}
+<li><a href="{{ information.href }}">{{ information.title }}</a></li>
+{% endfor %}
+</ul>
+</div>
+{% endif %}
+<div class="hidden-xs hidden-sm col-md-3 col-lg-3 widget">
+<h5>{{ text_account }}</h5>
+<ul class="contact">
+<li><a href="{{ account }}">{{ text_account }}</a></li>
+<li><a href="{{ order }}">{{ text_order }}</a></li>
+<li><a href="{{ wishlist }}">{{ text_wishlist }}</a></li>
+<li><a href="{{ compare }}">{{ text_compare }}</a></li>
+</ul>  
+</div>
+<div class="col-xs-12 col-sm-4 col-md-3 col-lg-3 widget">
+<h5>{{ text_contact }}</h5>
+<ul class="contact">
+{% if text_phone1 %}<li><strong>{{ text_phone1 }}</strong></li>{% endif %}
+{% if text_phone2 %}<li><strong>{{ text_phone2 }}</strong></li>{% endif %}
+{% if text_email %} <li><a class="mail" href="mailto:{{ text_email }}">{{ text_email }}</a></li>{% endif %}
+{% if poster_adress %}  <li><span style="font-size:13px">{{ poster_adress }}</span></li>{% endif %}
+</ul>   
+{% if status_socseti == 1 %}
+<div class="table-cell va-m" style="padding-top:10px">
+{% if poster_status_viber == 1 %}<a class="social-link social-link-viber" href="{{ text_ssilvb }}" title="Viber" target="_blank"></a>{% endif %}
+{% if poster_status_telegram == 1 %}<a class="social-link social-link-telegram" href="{{ text_ssiltele }}" title="Telegram" target="_blank"></a>{% endif %}
+{% if poster_status_facebook == 1 %}<a class="social-link social-link-facebook" href="{{ text_ssilfb }}" title="Facebook" target="_blank"></a>{% endif %}
+{% if poster_status_instagram == 1 %}<a class="social-link social-link-instagram" href="{{ text_ssilin }}"  title="Instagram" target="_blank"></a>{% endif %}
+{% if poster_status_youtube == 1 %}<a class="social-link social-link-youtube" href="{{ text_ssilyt }}" title="YouTube" target="_blank"></a>{% endif %}
+{% if poster_status_twitter == 1 %}<a class="social-link social-link-twitter" href="{{ text_ssiltw }}"  title="Twitter" target="_blank"></a>{% endif %}
+{% if poster_status_odnoklassniki == 1 %}<a class="social-link social-link-ok" href="{{ text_ssilok }}"  title="Ok" target="_blank"></a>{% endif %}
+{% if poster_status_vk == 1 %}<a class="social-link social-link-vk" href="{{ text_ssilvk }}"  title="Vk" target="_blank"></a>{% endif %}
+</div> 
+{% endif %}                              
+</div>
+</div>
+</div>
+</footer>
+{% for script in scripts %}
+<script src="{{ script }}"></script>
+{% endfor %}
+<a href="#" class="go-top"><i class="fa fa-2x fa-angle-up"></i></a>
+
+
+</div>
+</body></html>

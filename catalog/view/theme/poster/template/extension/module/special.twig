@@ -1,0 +1,43 @@
+<h2><span class="line"><span>{{ heading_title }}</span></span></h2>
+<div class="row">
+{% for product in products %}
+<div class="product-layout col-pm-5 col-pp-2 col-lg-3 col-md-3 col-sm-6 col-xs-12">
+<div class="product-thumb transition">
+
+<div class="image">
+<div class="box-label">		
+{% if poster_status_specsticker == 1 %}{% if product.special %}<div class="label-product label_action"><span>{{ '-' ~ product.skidka ~ '%' }}</span></div>{% endif %}{% endif %}
+{% if poster_status_specstickerjan == 1 %}{% if product.jan %}<div class="label-product label_sale"><span>{{ product.jan }}</span></div>{% endif %}{% endif %}
+{% if poster_status_specstickerisbn == 1 %}{% if product.isbn %}<div class="label-product label_new"><span>{{ product.isbn }}</span></div>{% endif %}{% endif %}
+{% if poster_status_specstickermpn == 1 %}{% if product.mpn %}<div class="label-product label_hit"><span>{{ product.mpn }}</span></div>{% endif %}{% endif %}			
+</div>
+<div class="badge-wrapper">	 
+<a href="{{ product.href }}" title="{{ product.name }}"><img class="product-first-img" alt="{{ product.name }}" src="{{ product.thumb }}"></a>
+</div>
+</div>
+<a href="{{ product.href }}" title="{{ product.name }}"><h5 class="title"><span>{{ product.name }}</span></h5></a>
+<div class="below-control">
+<div class="controls">
+<a class="wishlist  mob add-to-wish round-btn" onclick="wishlist.add('{{ product.product_id }}');"></a>	
+<a class="compare  mob add-to-comp round-btn" onclick="compare.add('{{ product.product_id }}');"></a>
+{% if (product['quantity']>0) %}
+<button type="submit" class="add-to-cart-btn" onclick="cart.add('{{ product.product_id }}');"><span><i class="fa fa-shopping-basket"></i> {{ button_cart }} &gt;&gt;</span></button>	
+{% else %}
+<button type="submit" class="add-to-cart-btn" onclick="cart.add('{{ product.product_id }}');"><span><i class="fa fa-check"></i> {{ button_not }} &gt;&gt;</span></button>
+{% endif %}
+</div>
+</div>
+<div class="button-group"></div>
+{% if product.price %}
+{% if not product.special %}
+<span class="price nowrap">{{ product.price }}</span>
+{% else %}
+<span class="price nowrap">{{ product.special }}
+<span class="compare-at-price nowrap">{{ product.price }}</span>
+</span>
+{% endif %}            
+{% endif %}
+</div>
+</div>
+{% endfor %}
+</div>

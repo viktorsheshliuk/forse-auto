@@ -1,0 +1,159 @@
+{{ header }}{{ column_left }}
+<div id="content">
+    <div class="page-header">
+        <div class="container-fluid">
+            <div class="pull-right">
+                <button type="submit" form="form-module" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+                <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a></div>
+            <h1>{{ heading_title }}</h1>
+            <ul class="breadcrumb">
+                {% for breadcrumb in breadcrumbs %}
+                    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="container-fluid">
+        {% if error_warning %}
+            <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+                <button type="button" class="close" data-dismiss="alert">&times;</button>
+            </div>
+        {% endif %}
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_edit }}</h3>
+            </div>
+            <div class="panel-body">
+                <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-module" class="form-horizontal">
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label" for="input-status">{{ entry_update_code }}</label>
+                        <div class="col-sm-10">
+                           <input name="module_sm1c_update_code" value="{{ module_sm1c_update_code }}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label" for="input-status">{{ entry_update_code_1 }}</label>
+                        <div class="col-sm-10">
+                            <input name="module_sm1c_update_code_1" value="{{ module_sm1c_update_code_1 }}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <p>{{ help_entry_update_code }}</p>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <label class="col-sm-4 control-label" for="input-status">{{ entry_attr_group_id }}</label>
+                            <div class="col-sm-8">
+                                <input   name="module_sm1c_attr_group_id" value="{{ module_sm1c_attr_group_id }}">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <label class="col-sm-4 control-label"><span data-toggle="tooltip" title="{{ help_update_product_status }}">{{ entry_update_product_status }}</span></label>
+                            <div class="col-sm-8">
+                                <label class="radio-inline">
+                                    {% if module_sm1c_update_product_status %}
+                                        <input type="radio" name="module_sm1c_update_product_status" value="1" checked="checked" />
+                                        {{ text_update_status }}
+                                    {% else %}
+                                        <input type="radio" name="module_sm1c_update_product_status" value="1" />
+                                        {{ text_update_status }}
+                                    {% endif %} </label>
+                                <label class="radio-inline">
+                                    {% if not module_sm1c_update_product_status %}
+                                        <input type="radio" name="module_sm1c_update_product_status" value="0" checked="checked" />
+                                        {{ text_update_status_in_stok }}
+                                    {% else %}
+                                        <input type="radio" name="module_sm1c_update_product_status" value="0" />
+                                        {{ text_update_status_in_stok }}
+                                    {% endif %} </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <label class="col-sm-4 control-label"><span data-toggle="tooltip" title="{{ help_add_product_parent_cat }}">{{ entry_add_product_parent_cat }}</span></label>
+                            <div class="col-sm-8">
+                                <label class="radio-inline">
+                                    {% if module_sm1c_add_product_parent_cat %}
+                                        <input type="radio" name="module_sm1c_add_product_parent_cat" value="1" checked="checked" />
+                                        {{ text_yes }}
+                                    {% else %}
+                                        <input type="radio" name="module_sm1c_add_product_parent_cat" value="1" />
+                                        {{ text_yes }}
+                                    {% endif %} </label>
+                                <label class="radio-inline">
+                                    {% if not module_sm1c_add_product_parent_cat %}
+                                        <input type="radio" name="module_sm1c_add_product_parent_cat" value="0" checked="checked" />
+                                        {{ text_no }}
+                                    {% else %}
+                                        <input type="radio" name="module_sm1c_add_product_parent_cat" value="0" />
+                                        {{ text_no }}
+                                    {% endif %} </label>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <h3 class="col-sm-12" style="text-align: center;padding-bottom: 10px;">{{ text_order_access }}</h3>
+                            <label class="col-sm-4 control-label" for="input-status">{{ entry_pass_order_1c }}</label>
+                            <div class="col-sm-2">
+                                <input name="module_sm1c_pass_order" value="{{ module_sm1c_pass_order }}">
+                            </div>
+                            <label class="col-sm-4 control-label" for="input-status">{{ entry_login_order_1c }}</label>
+                            <div class="col-sm-2">
+                                <input name="module_sm1c_login_order" value="{{ module_sm1c_login_order }}">
+                            </div>
+                        <label class="col-sm-4 control-label" for="input-status">Authorization</label>
+                            <div class="col-sm-2">
+                                <input name="module_sm1c_avtoris_order" value="{{ module_sm1c_avtoris_order }}">
+                            </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <h3 class="col-sm-12" style="text-align: center;padding-bottom: 10px;">{{ text_updateproduct_access }}</h3>
+                        <label class="col-sm-4 control-label" for="input-status">{{ entry_pass_getproduct_1c }}</label>
+                        <div class="col-sm-2">
+                            <input name="module_sm1c_pass_getproduct" value="{{ module_sm1c_pass_getproduct }}">
+                        </div>
+                        <label class="col-sm-4 control-label" for="input-status">{{ entry_login_getproduct_1c }}</label>
+                        <div class="col-sm-2">
+                            <input name="module_sm1c_login_getproduct" value="{{ module_sm1c_login_getproduct }}">
+                        </div>
+
+                    </div>
+                    <div class="form-group">
+                        <h3 class="col-sm-12" style="text-align: center;padding-bottom: 10px;">{{ text_cron_key }}</h3>
+                        <label class="col-sm-2 control-label" for="input-status">{{ entry_cron_key }}</label>
+
+                        <div class="col-sm-4">
+                            <input name="module_sm1c_cron_key" style="width: 50%" value="{{ module_sm1c_cron_key }}">
+                        </div>
+                        <label class="col-sm-2 control-label" for="input-status">{{ text_cron_key }}</label>
+                        <div class="col-sm-4">
+                            <input name="module_sm1c_cron_link" style="width: 90%" disabled value="{{ module_sm1c_cron_link }}">
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label" for="input-status">{{ entry_status }}</label>
+                        <div class="col-sm-10">
+                            <select name="module_sm1c_status" id="input-status" class="form-control">
+                                {% if module_sm1c_status %}
+                                    <option value="1" selected="selected">{{ text_enabled }}</option>
+                                    <option value="0">{{ text_disabled }}</option>
+                                {% else %}
+                                    <option value="1">{{ text_enabled }}</option>
+                                    <option value="0" selected="selected">{{ text_disabled }}</option>
+                                {% endif %}
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{ footer }}

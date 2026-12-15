@@ -1,0 +1,92 @@
+{% if text_otobr == 1 %} 
+<div id="ksktg">
+<h2><span class="line"><span>{{ heading_title }}</span></span></h2>
+<div class="row">
+  <div class="swiper-viewport swiper-products">
+    <div class="swiper-pagination slides-kscategory{{ module }}"></div>
+    <div id="kscategory{{ module }}" class="swiper-container col-sm-12">
+        <div class="swiper-wrapper">
+{% for category in categories %}
+ <div class="swiper-slide">			
+<div style="margin-top:15px">
+<a class="catalog-section" href="{{ category.href }}">
+{% if category.image %}
+<div class="catalog-section__image"><img class="catalog-section__img" src="image/{{ category.image }}" alt="{{ category.name }}" /></div>
+{% else %}
+<div class="catalog-section__image"><img class="catalog-section__img" src="/image/placeholder.png" alt="{{ category.name }}" /></div>
+{% endif %}
+<div class="catalog-section__caption"><span>{{ category.name }}</span></div>
+</a>	
+</div>
+</div>
+{% endfor %}
+  </div>
+    </div>
+    <div class="swiper-pager slide-kscategory{{ module }}">
+        <div class="swiper-button-next next-kscategory{{ module }}"></div>
+        <div class="swiper-button-prev prev-kscategory{{ module }}"></div>
+    </div>
+  </div>
+</div>
+</div>
+<script><!--
+    $('#kscategory{{ module }}').swiper({
+        mode: 'horizontal',
+        slidesPerView: 5,
+        pagination: '.slides-kscategory{{ module }}',
+        paginationClickable: true,
+        swiperPager: '.slide-kscategory{{ module }}',
+        nextButton: '.next-kscategory{{ module }}',
+        prevButton: '.prev-kscategory{{ module }}',
+        spaceBetween: 30,
+        autoplay: 3000,
+        autoplayDisableOnInteraction: true,
+        loop: false,
+        loopAdditionalSlides: 0,
+        breakpoints: {
+		    1600: {
+                slidesPerView: 5,
+                spaceBetween: 30
+            },
+			
+            1363: {
+                slidesPerView: 4,
+                spaceBetween: 30
+            },
+            1139: {
+                slidesPerView: 3,
+                spaceBetween: 30
+            },
+            992: {
+                slidesPerView: 2,
+                spaceBetween: 30
+            },
+			768: {
+                slidesPerView: 1,
+                spaceBetween: 30
+            },
+			
+            420: {
+                slidesPerView: 1,
+                spaceBetween: 30
+            }
+        }
+    });
+--></script>
+{% else %}
+<h2><span class="line"><span>{{ heading_title }}</span></span></h2>
+<div class="row">
+{% for category in categories %}
+<div class="col-xs-12 col-sm-4 col-md-3 col-lg-2" style="margin-top:15px">
+<a class="catalog-section" href="{{ category.href }}">
+{% if category.image %}
+<div class="catalog-section__image"><img class="catalog-section__img" src="image/{{ category.image }}" alt="{{ category.name }}" /></div>
+{% else %}
+<div class="catalog-section__image"><img class="catalog-section__img" src="/image/placeholder.png" alt="{{ category.name }}" /></div>
+{% endif %}
+<div class="catalog-section__caption"><span>{{ category.name }}</span></div>
+</a>	
+</div>
+{% endfor %}
+</div>
+{% endif %}

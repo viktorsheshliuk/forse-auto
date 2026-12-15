@@ -1,0 +1,164 @@
+{{ header }}
+<div class="brcontainer">
+<div class="container">
+<ul class="breadcrumb">
+{% for key, breadcrumb in breadcrumbs %}
+{% if key + 1 < breadcrumbs|length %}
+<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+{% else %}
+<li>{{ breadcrumb.text }}</li>
+{% endif %}
+{% endfor %}
+</ul>
+</div> 
+</div>
+<div id="product-product" class="container">
+<div class="row">{{ column_left }}
+{% if column_left and column_right %}
+{% set class = 'col-sm-6' %}
+{% elseif column_left or column_right %}
+{% set class = 'col-lg-80 col-md-9 col-sm-12 col-xs-12' %}
+{% else %}
+{% set class = 'col-sm-12' %}
+{% endif %}
+<div id="content" class="{{ class }}">{{ content_top }}
+<div class="row"> {% if column_left or column_right %}
+{% set class = 'col-sm-12' %}
+{% else %}
+{% set class = 'col-sm-12' %}
+{% endif %}
+<div class="{{ class }}"> {% if thumb or images %}
+<ul class="thumbnails">
+{% if thumb %}
+<li><a class="thumbnail" href="{{ popup }}" title="{{ heading_title }}"><img src="{{ thumb }}" title="{{ heading_title }}" alt="{{ heading_title }}" /></a></li>
+{% endif %}
+{% if images %}
+{% for image in images %}
+<li class="image-additional"><a class="thumbnail" href="{{ image.popup }}" title="{{ heading_title }}"> <img src="{{ image.thumb }}" title="{{ heading_title }}" alt="{{ heading_title }}" /></a></li>
+{% endfor %}
+{% endif %}
+</ul>
+{% endif %}
+<div class="content">
+<h1>{{ heading_title }}</h1>
+<div class="tab-pane active" id="tab-description">{{ description }}</div>
+</div>
+</div>
+</div>
+</div>
+{{ column_right }}</div>
+<div id="mmodule">	
+{% if products %}
+<h2><span class="line"><span>{{ text_related_product }}</span></span></h2>
+<div class="row">
+{% for product in products %}
+<div class="product-layout col-pm-5 col-pp-2 col-lg-3 col-md-3 col-sm-6 col-xs-12">
+<div class="product-thumb transition">
+
+<div class="image">
+<div class="box-label">		
+{% if poster_status_specsticker == 1 %}{% if product.special %}<div class="label-product label_action"><span>{{ '-' ~ product.skidka ~ '%' }}</span></div>{% endif %}{% endif %}
+{% if poster_status_specstickerjan == 1 %}{% if product.jan %}<div class="label-product label_sale"><span>{{ product.jan }}</span></div>{% endif %}{% endif %}
+{% if poster_status_specstickerisbn == 1 %}{% if product.isbn %}<div class="label-product label_new"><span>{{ product.isbn }}</span></div>{% endif %}{% endif %}
+{% if poster_status_specstickermpn == 1 %}{% if product.mpn %}<div class="label-product label_hit"><span>{{ product.mpn }}</span></div>{% endif %}{% endif %}			
+</div>
+<div class="badge-wrapper">	 
+<a href="{{ product.href }}" title="{{ product.name }}"><img class="product-first-img" alt="{{ product.name }}" src="{{ product.thumb }}"></a>
+</div>
+</div>
+<a href="{{ product.href }}" title="{{ product.name }}"><h5 class="title"><span>{{ product.name }}</span></h5></a>
+<div class="below-control">
+<div class="controls">
+<a class="wishlist  mob add-to-wish round-btn" onclick="wishlist.add('{{ product.product_id }}');"></a>	
+<a class="compare  mob add-to-comp round-btn" onclick="compare.add('{{ product.product_id }}');"></a>
+{% if (product['quantity']>0) %}
+<button type="submit" class="add-to-cart-btn" onclick="cart.add('{{ product.product_id }}', '{{ product.minimum }}');"><span><i class="fa fa-shopping-basket"></i> {{ button_cart }} &gt;&gt;</span></button>	
+{% else %}
+<button type="submit" class="add-to-cart-btn" onclick="cart.add('{{ product.product_id }}', '{{ product.minimum }}');"><span><i class="fa fa-check"></i> {{ button_not }} &gt;&gt;</span></button>
+{% endif %}
+</div>
+</div>
+<div class="button-group"></div>
+{% if product.price %}
+{% if not product.special %}
+<span class="price nowrap">{{ product.price }}</span>
+{% else %}
+<span class="price nowrap">{{ product.special }}
+<span class="compare-at-price nowrap">{{ product.price }}</span>
+</span>
+{% endif %}            
+{% endif %}
+</div>
+</div>
+{% endfor %}
+</div>
+{% endif %}
+{% if articles %}
+<h2><span class="line"><span>{{ text_related }}</span></span></h2>
+<div class="row">
+{% for article in articles %}
+<div class="product-layout col-md-3 col-sm-6 col-xs-12">
+<div class="product-thumb transition">
+<div class="image"><a href="{{ article.href }}"><img src="{{ article.thumb }}" alt="{{ article.name }}" title="{{ article.name }}" class="img-responsive" /></a></div>
+<div class="caption">
+<h4><a href="{{ article.href }}">{{ article.name }}</a></h4>
+<div class="blogdesc">
+<p>{{ article.description }}</p>
+</div>
+</div>
+</div>
+</div>
+{% endfor %}
+</div>
+{% endif %}
+</div>
+{{ content_bottom }}	
+</div>
+<script><!--
+$('#button-cart').on('click', function() {
+$.ajax({
+url: 'index.php?route=checkout/cart/add',
+type: 'post',
+data: $('#product input[type=\'text\'], #product input[type=\'hidden\'], #product input[type=\'radio\']:checked, #product input[type=\'checkbox\']:checked, #product select, #product textarea'),
+dataType: 'json',
+beforeSend: function() {
+$('#button-cart').button('loading');
+},
+complete: function() {
+$('#button-cart').button('reset');
+},
+success: function(json) {
+$('.alert-dismissible, .text-danger').remove();
+$('.form-group').removeClass('has-error');
+if (json['error']) {
+if (json['error']['option']) {
+for (i in json['error']['option']) {
+var element = $('#input-option' + i.replace('_', '-'));
+
+if (element.parent().hasClass('input-group')) {
+element.parent().after('<div class="text-danger">' + json['error']['option'][i] + '</div>');
+} else {
+element.after('<div class="text-danger">' + json['error']['option'][i] + '</div>');
+}
+}
+}
+if (json['error']['recurring']) {
+$('select[name=\'recurring_id\']').after('<div class="text-danger">' + json['error']['recurring'] + '</div>');
+}
+// Highlight any found errors
+$('.text-danger').parent().addClass('has-error');
+}
+if (json['success']) {
+$('.breadcrumb').after('<div class="alert alert-success alert-dismissible">' + json['success'] + '<button type="button" class="close" data-dismiss="alert">&times;</button></div>');
+$('#cart > button').html('<span id="cart-total"><i class="fa fa-shopping-cart"></i> ' + json['total'] + '</span>');
+$('html, body').animate({ scrollTop: 0 }, 'slow');
+$('#cart > ul').load('index.php?route=common/cart/info ul li');
+}
+},
+error: function(xhr, ajaxOptions, thrownError) {
+alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+}
+});
+});
+//--></script> 
+{{ footer }} 
