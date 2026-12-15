@@ -605,4 +605,4 @@ class ModelCatalogProduct extends Model {
 		return $product_attribute_data;
 	}
 
-}
+} 
